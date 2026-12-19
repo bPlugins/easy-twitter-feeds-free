@@ -1,27 +1,27 @@
 === Easy Twitter Feeds – Embed Social Media Posts with Live Updates ===
 Contributors: bplugins, abuhayat, btechnologies, freemius
 Tags: Twitter Feed, Embed Twitter , X Post, follow button, X
-Requires at least: 6.5
-Tested up to: 7.0
+Requires at least: 6.6
+Tested up to: 7.2
 Stable tag: 1.3.0
 Requires PHP: 7.4
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Embed Twitter Timeline/Feed, Post, Video, Hashtag, Follow Button, Tweet Button easily. This plugin is lightweight but super powerful.
+Embed an X (Twitter) timeline, Follow Button and Tweet Button. Pro adds single posts, videos and hashtag buttons.
 
 == Description ==
-Embed Twitter Timeline/Feed, Post, Video, Hashtag, Follow Button, Tweet Button easily. This plugin is lightweight but super powerful.
+Embed an X (Twitter) timeline, Follow Button and Tweet Button. Pro adds single posts, videos and hashtag buttons.
 ​​With a range of intuitive features, this plugin empowers you to effortlessly display Twitter timelines and engage your audience with dynamic social media content.
 
 With this Twitter Feed plugin, you can easily add Twitter timelines to your website, allowing visitors to stay updated with your latest tweets and activities. Customize the timeline style with options for height, width, scrolling behaviour, and theme to ensure a perfect fit with your website's design.
 
 Enhance user engagement with the Twitter Follow Button feature. With customizable button styles for color, background, font size, and padding, you can create a visually appealing call-to-action that encourages visitors to connect with you on Twitter.
 
-Unlock even more functionality with Easy Twitter Feed Pro. Hide the timeline header and footer for a streamlined display, and translate the timeline into any language to reach a global audience. Add Twitter's latest icon to the Follow Button for added visual appeal, and include a Tweet Button to allow visitors to share your content with their followers.
+Easy Twitter Feed Pro adds: hiding the timeline header and footer, translating the timeline into any language, and a choice between the X icon and the classic Twitter icon on your buttons.
 
-With Easy Twitter Feed Pro, you can also add hashtags and specific Twitter posts directly to your website, providing valuable context and driving engagement. Plus, with the ability to embed videos from specific Twitter posts, you can showcase multimedia content and enrich the user experience.
+With Easy Twitter Feed Pro, you can also add a hashtag button and specific Twitter posts directly to your website, providing valuable context and driving engagement. Plus, with the ability to embed videos from specific Twitter posts, you can showcase multimedia content and enrich the user experience.
 
 Seamlessly integrate Twitter content into your WordPress website with Easy Twitter Feed. Whether you're a blogger, business owner, or social media enthusiast, this plugin offers the tools you need to enhance your online presence and connect with your audience on Twitter. Try it today and take your social media integration to the next level!
 
@@ -51,13 +51,13 @@ Seamlessly integrate Twitter content into your WordPress website with Easy Twitt
 #### Twitter Timeline
 Use the following ShortCode To Embed the Twitter Timeline
 <pre>
-[timeline username="YOUR_USERNAME"]
+[easy_tf_timeline username="YOUR_USERNAME"]
 </pre>
 
 Only the username attribute is Required to Embed a Timeline.
 You can Customize the appearance of the timeline by following the ShortCode Below.
 <pre>
-[timeline username="YOUR_USERNAME" theme="light" width="300" height="400" title="My Timeline"]
+[easy_tf_timeline username="YOUR_USERNAME" theme="light" width="300" height="400" title="My Timeline"]
 </pre>
 
 * The theme attribute accepts light and dark as a value.
@@ -67,16 +67,18 @@ You can Customize the appearance of the timeline by following the ShortCode Belo
 #### Twitter Follow Button
 Use the following ShortCode to Embed a follow button.
 <pre>
-[follow_button username="YOUR_USERNAME"]
+[easy_tf_follow_button username="YOUR_USERNAME"]
 </pre>
 
 You can customize the Follow button according to the ShortCode below…
 <pre>
-[follow_button username="YOUR_USERNAME" size="large" count="false"]
+[easy_tf_follow_button username="YOUR_USERNAME" size="large" count="false"]
 </pre>
 
 * Size attribute accepts large and small as a value,
 * Set count="true" to Display the total Followers Count in the Button.
+
+The older `[timeline]` and `[follow_button]` tags still work on sites where no other plugin uses those names.
 
 
 ### User Feedback
@@ -100,14 +102,6 @@ You can customize the Follow button according to the ShortCode below…
 ❛❛***The plugin is simply amazing. Just use an empty HTML widget and the shortcode mentioned in the description pop-up. Easy, light, and exceptional.***❜❜
 
 ***-[wpkuldeep](https://wordpress.org/support/users/wpkuldeep/)***
-
-
-#### ⭐⭐⭐⭐⭐ [Easy and light wight](https://wordpress.org/support/topic/easy-and-light-wight/)
-
-❛❛***It changes the twitter widget.js src from twitter.com to your local site.***
-***Very light weight. Easy to use 👍***❜❜
-
-***-[docbt](https://wordpress.org/support/users/docbt/)***
 
 
 #### ⭐⭐⭐⭐⭐ [Best Twitter Feed Plugin !!!!](https://wordpress.org/support/topic/best-twitter-feed-plugin-2/)
@@ -147,6 +141,40 @@ You can customize the Follow button according to the ShortCode below…
 🔥 **[Button Block](https://wordpress.org/plugins/button-block/)** – Get fully customizable & multi-functional buttons.
 
 
+
+== External Services ==
+
+This plugin uses the services below. It sends nothing to bPlugins.
+
+= X (Twitter) =
+* **What it is:** X's official embeds, which show the timeline and the Follow button.
+* **When:** each time someone opens a page that contains an Easy Twitter Feeds block or the `[easy_tf_timeline]`, `[easy_tf_follow_button]` or `[etf]` shortcode (or the older `[timeline]` and `[follow_button]`). Site visitors trigger it on the front end; editors trigger it when the block previews in the editor.
+* **What is sent:** the browser loads `https://platform.twitter.com/widgets.js` (shortcodes) or a timeline frame from `https://syndication.twitter.com` (block). X receives the X username you entered, plus the visitor's IP address, browser user agent and the address of the page (referrer), and can read its own cookies.
+* **Buttons:** the block's Follow and Tweet buttons are plain links to `https://twitter.com/intent/...`. Nothing is sent until the visitor clicks one.
+* **Terms of Service:** [https://x.com/en/tos](https://x.com/en/tos)
+* **Privacy Policy:** [https://x.com/en/privacy](https://x.com/en/privacy)
+
+= Google Fonts =
+* **What it is:** Google's font service.
+* **When:** only if you pick a Google font in the block's Button > Typography setting. Then every visitor of a page with that block, and the editor preview, loads it.
+* **What is sent:** the browser loads the font's CSS from `https://fonts.googleapis.com` and the font files from `https://fonts.gstatic.com`, which sends the visitor's IP address, browser user agent and the page address (referrer).
+* **Terms of Service:** [https://developers.google.com/terms](https://developers.google.com/terms)
+* **Privacy Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
+
+= WordPress.org =
+* **What it is:** the WordPress.org plugin directory, which hosts this plugin's icon.
+* **When:** when an administrator (a user with the `manage_options` capability) opens the plugin's Demo and Help page in the admin. Site visitors never trigger it.
+* **What is sent:** the browser loads the icon from `https://ps.w.org/easy-twitter-feeds/assets/icon-256x256.png`, which sends the administrator's IP address, browser user agent and the admin page's site address (referrer).
+* **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
+
+= Freemius =
+* **What it is:** the store that sells and licenses Easy Twitter Feeds Pro.
+* **When:** only when an administrator clicks a Buy button on the Pricing or Feature Comparison tab of the Demo and Help page. The checkout opens in a new browser tab.
+* **What is sent:** the link to `https://checkout.freemius.com` carries the product ID (14839), the plan ID, the number of sites and the billing cycle. Anything else, such as name, email and payment details, is only what the buyer types into the checkout.
+* **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
+* **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)
+
+Other addresses in the plugin, such as the bplugins.com documentation, support and demo pages, are ordinary links that open only when you click them.
 
 == Installation ==
 
@@ -225,6 +253,15 @@ Upgrade to 1.2.15 for the latest UI improvements.
 = 1.3.0 - 19 December, 2026 =
 * Removed: The Black Friday / Cyber Monday promotion is over, so its deal page, banners and Plugins page link are removed.
 * Removed: The Freemius Lite SDK and its opt-in screen. The plugin no longer asks for usage tracking consent or sends activation data.
+* Security: The block's style options are now sanitized before they are written into CSS, and the X username is URL-encoded in the timeline.
+* Security: Shortcode output is escaped, and the admin shortcode preview returns nothing for password-protected feeds.
+* Fixed: The timeline shortcode no longer leaves an unclosed div when the username is empty.
+* New: Prefixed shortcodes [easy_tf_timeline] and [easy_tf_follow_button]. The old [timeline] and [follow_button] tags still work.
+* Changed: Upgrade links open the pricing page inside the plugin dashboard, and Pro-only feed types are clearly marked.
+* Changed: The plugin no longer adds site-wide CSS (smooth scrolling, dashicons) to your pages.
+* Changed: Removed unused JavaScript libraries and the bundled en_US translation files.
+* Added: An External Services section and build-from-source instructions in this readme.
+* Requires WordPress 6.6 and PHP 7.4. Tested up to WordPress 7.2.
 
 = 1.2.16 - 2 December, 2026 =
 * New: Black Friday deal page under the Easy Twitter menu, with live sale prices and a countdown. It shows only until the sale ends, and only on sites without Pro.
@@ -281,21 +318,24 @@ Upgrade to 1.2.15 for the latest UI improvements.
 * Initial Release
 
 
-= X (Formerly Twitter) Widgets =
-* **Source:** [https://x.com/](https://x.com/)
-* **Purpose:** This plugin embeds X (Twitter) features such as Timelines, Follow Buttons, and Tweet Buttons using the official X platform widgets. 
-* **External Services:** When a webpage containing these widgets loads, it communicates with X's servers (e.g., `platform.twitter.com` and `syndication.twitter.com`) to fetch the content. During this process, X may collect certain information such as IP addresses, browser types, operating systems, and referring web pages.[https://platform.twitter.com/widgets.js]
-* **Terms of Service:** [https://x.com/en/tos](https://x.com/en/tos)
-* **Privacy Policy:** [https://x.com/en/privacy](https://x.com/en/privacy)
-
-= bpl-tools =
-* Source / GitHub: https://github.com/bPlugins/bpl-tools
-* Version: v2.3.0 (the build in this release was made from this tag)
-* License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
-* Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
-
 == Source Code ==
 
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
 [**Easy Twitter Feeds on GitHub**](https://github.com/bPlugins/easy-twitter-feeds-free)
+
+= Libraries =
+
+* bpl-tools v2.3.0 ([GitHub](https://github.com/bPlugins/bpl-tools), GPL-2.0-or-later): bPlugins' shared editor controls and admin dashboard components, compiled into `build/`. It makes no requests of its own; the services it can reach are listed under External Services.
+
+= Building from source =
+
+The `build/` folder is compiled from `src/` with @wordpress/scripts. The source also imports shared components from bpl-tools, which must sit next to this plugin's folder with the name `bpl-tools`.
+
+1. Clone both repositories side by side, at the tags used for this release:
+   `git clone --branch v1.3.0 https://github.com/bPlugins/easy-twitter-feeds-free.git easy-twitter-feeds`
+   `git clone --branch v2.3.0 https://github.com/bPlugins/bpl-tools.git bpl-tools`
+2. Install bpl-tools' dependencies: `cd bpl-tools && npm install --legacy-peer-deps` (one of its packages, react-sortable-hoc, still lists React 17 as a peer)
+3. Install this plugin's dependencies: `cd ../easy-twitter-feeds && npm ci`
+4. Build: `npm run build` (or `npm run bundle` to also make the plugin zip).
+
+Requires Node.js 20 or later and npm 10 or later.

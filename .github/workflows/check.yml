@@ -1,0 +1,86 @@
+name: Code check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  # The bpl-tools tag this release is built with (see readme.txt, "Building from source")
+  BPL_TOOLS_REF: v2.3.0
+
+jobs:
+  php:
+    name: PHP syntax (${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+
+      - name: Lint PHP files
+        run: |
+          status=0
+          while IFS= read -r -d '' file; do
+            if ! out=$(php -l "$file" 2>&1); then
+              echo "::error file=$file::$(echo "$out" | head -n 1)"
+              status=1
+            fi
+          done < <(git ls-files -z -- '*.php')
+          exit $status
+
+  build-and-check:
+    name: Build, ESLint and Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      # The source imports ../bpl-tools, so both repositories sit side by side
+      - uses: actions/checkout@v4
+        with:
+          path: easy-twitter-feeds
+
+      - uses: actions/checkout@v4
+        with:
+          repository: bPlugins/bpl-tools
+          ref: ${{ env.BPL_TOOLS_REF }}
+          path: bpl-tools
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install bpl-tools packages
+        working-directory: bpl-tools
+        run: npm install --no-audit --no-fund --legacy-peer-deps
+
+      - name: Install plugin packages
+        working-directory: easy-twitter-feeds
+        run: npm ci --no-audit --no-fund
+
+      - name: ESLint
+        working-directory: easy-twitter-feeds
+        run: npm run lint
+
+      - name: Build and zip
+        working-directory: easy-twitter-feeds
+        run: |
+          npm run build
+          npm run plugin-zip
+          mkdir -p ../dist
+          unzip -q easy-twitter-feeds.zip -d ../dist
+
+      # WordPress.org's Plugin Check, including its PHPCS-based security and coding checks, on the zip's contents
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: dist/easy-twitter-feeds

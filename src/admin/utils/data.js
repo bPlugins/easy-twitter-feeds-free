@@ -1,26 +1,20 @@
-import { gridIcon, masonryIcon, sliderIcon, tickerIcon } from '../../utils/icons';
 import { elementorTabIcon, gutenbergTabIcon, phpTabIcon, shortcodeTabIcon } from './icons';
 
 const slug = 'easy-twitter-feeds';
 
 export const dashboardInfo = (info) => {
-    const { version, isPremium, hasPro, licenseActiveNonce, adminUrl, deleteDataOnUninstall = false, uninstallNonce = '' } = info;
-
-    const proSuffix = isPremium ? ' Pro' : '';
+    const { version, adminUrl, thumbnail } = info;
 
     return {
-        name: `Easy Twitter Feeds${proSuffix}`,
-        displayName: `Easy Twitter Feeds${proSuffix} - Embed Social Media Posts with Live Updates`,
-        description: 'Embed Twitter Timeline/Feed, Post, Video, Hashtag, Follow Button, Tweet Button easily. This plugin is lightweight but super powerful.',
+        name: 'Easy Twitter Feeds',
+        displayName: 'Easy Twitter Feeds - Embed Social Media Posts with Live Updates',
+        description: 'Embed an X (Twitter) timeline, Follow Button and Tweet Button. Pro adds single posts, videos and hashtag buttons.',
         slug,
         version,
-        isPremium,
-        hasPro,
         displayOurPlugins: true,
         media: {
             logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`,
-            banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-            thumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}.png`,
+            thumbnail, // shipped in assets/images/, URL comes from PHP
             // proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,
             // video: 'https://www.youtube.com/watch?v=izJKf8Lj1xE',
             isYoutube: false
@@ -37,9 +31,6 @@ export const dashboardInfo = (info) => {
             public_key: 'pk_ba9a28a91e7b8f97d024123dad59c'
         },
         adminUrl,
-        licenseActiveNonce,
-        deleteDataOnUninstall,
-        uninstallNonce,
         startButton: {          // ← new — drives the primary CTA button in the hero card
             label: 'Start Now',
             url: `${adminUrl}post-new.php?post_type=easy-twitter-feeds`
@@ -62,23 +53,110 @@ export const demoInfo = {
             url: 'https://bblockswp.com/demo/twitter-tweet-button/'
         },
         {
-            title: 'Has Tag Button',
+            title: 'Hashtag Button (Pro)',
             type: 'iframe',
             url: 'https://bblockswp.com/demo/twitter-has-tag-button/'
         },
         {
-            title: 'Single Video',
+            title: 'Single Video (Pro)',
             type: 'iframe',
             url: 'https://bblockswp.com/demo/single-demo/'
         },
         {
-            title: 'Single Post',
+            title: 'Single Post (Pro)',
             type: 'iframe',
             url: 'https://bblockswp.com/demo/twitter-single-post/'
         },
 
     ]
 }
+
+// Plan data for the Pricing and Feature Comparison pages, bundled so the dashboard makes no request.
+// Copied from https://api.bplugins.com/wp-json/bpl/v1/products/14839 on 2026-12-19; refresh it when plans or prices change.
+// One change from the API: "Add Tweet Button with Text" is also listed under Free, because the free plugin has it.
+export const productInfo = {
+    "id": "14839",
+    "plans": [
+        {
+            "id": "24721",
+            "name": "free",
+            "title": "Free",
+            "description": null,
+            "features": [
+                {
+                    "title": "Add Twitter Timeline Feed"
+                },
+                {
+                    "title": "Timeline Height, Width &amp; Theme"
+                },
+                {
+                    "title": "Include Twitter Follow Button"
+                },
+                {
+                    "title": "Style Follow Button Colors &amp; Size"
+                },
+                {
+                    "title": "Add Tweet Button with Text"
+                }
+            ]
+        },
+        {
+            "id": "24722",
+            "name": "pro",
+            "title": "Pro",
+            "description": null,
+            "pricing": [
+                {
+                    "licenses": 1,
+                    "lifetime": 29.99
+                },
+                {
+                    "licenses": 3,
+                    "lifetime": 79.99
+                },
+                {
+                    "licenses": null,
+                    "lifetime": 199.99
+                }
+            ],
+            "features": [
+                {
+                    "title": "Add Twitter Timeline Feed"
+                },
+                {
+                    "title": "Timeline Height, Width &amp; Theme"
+                },
+                {
+                    "title": "Include Twitter Follow Button"
+                },
+                {
+                    "title": "Style Follow Button Colors &amp; Size"
+                },
+                {
+                    "title": "Hide Timeline Header &amp; Footer"
+                },
+                {
+                    "title": "Translate Timeline Language"
+                },
+                {
+                    "title": "Use Latest Twitter Icon"
+                },
+                {
+                    "title": "Add Tweet Button with Text"
+                },
+                {
+                    "title": "Add Hashtag to Tweet Text"
+                },
+                {
+                    "title": "Embed Twitter Post Videos"
+                },
+                {
+                    "title": "Embed Specific Twitter Posts"
+                }
+            ]
+        }
+    ]
+};
 
 export const pricingInfo = {
     logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`, // Optional
@@ -99,7 +177,7 @@ export const pricingInfo = {
 
 
 export const welcomeInfo = (adminUrl) => ({
-    keywords: ['Timeline', 'Follow Button', 'Tweet Button', 'Hashtag Button', 'Single Video', 'Single Post'],
+    keywords: ['Timeline', 'Follow Button', 'Tweet Button', 'Hashtag Button (Pro)', 'Single Video (Pro)', 'Single Post (Pro)'],
     keywordsLabel: 'Choose a Feed Type',
     gettingStarted: {
         tabs: [
@@ -112,18 +190,18 @@ export const welcomeInfo = (adminUrl) => ({
                         num: 1,
                         title: 'Add the Easy Twitter Feeds',
                         body: 'Open the block editor on any post or page. Click the <strong>+</strong> icon in the top-left corner or type <strong>/easy-twitter-feeds</strong> to find and insert the Easy Twitter Feeds block.',
-                        link: { url: `${adminUrl}/post-new.php`, label: 'Open Editor' }
+                        link: { url: `${adminUrl}post-new.php`, label: 'Open Editor' }
                     },
                     {
                         num: 2,
                         title: 'Choose a Feed Type',
-                        body: 'Choose your preferred feed type below (<strong>Timeline</strong>, <strong>Follow Button</strong>, <strong>Tweet Button</strong>, <strong>Hashtag Button</strong>, <strong>Video</strong>,<strong>Single Post</strong>) to configure your slider.'
+                        body: 'Choose a feed type: <strong>Timeline</strong>, <strong>Follow Button</strong> or <strong>Tweet Button</strong>. <strong>Hashtag Button</strong>, <strong>Single Video</strong> and <strong>Single Post</strong> need Pro.'
                     },
 
                     {
                         num: 3,
                         title: 'Publish',
-                        body: 'Once everything is configured, click Publish. Make sure you have entered the <strong>Username</strong>, <strong>Id</strong>,<strong>Video ID</strong>.'
+                        body: 'Once everything is configured, click Publish. Make sure you have entered the <strong>Username</strong> (in Pro, the post <strong>ID</strong> or <strong>Video ID</strong> for a single post or video).'
                     }
                 ]
             },
@@ -141,7 +219,7 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 2,
                         title: 'Select Source Type',
-                        body: 'Choose your preferred feed type below (timeline, follow button, tweet button, hashtag button, single video, single post) to configure your slider.'
+                        body: 'Choose a feed type: timeline, follow button or tweet button. Hashtag button, single video and single post need Pro.'
                     },
 
                     {
@@ -236,17 +314,4 @@ export const welcomeInfo = (adminUrl) => ({
     ],
     changelogsLimit: 6,
     changelogsReadMoreLabel: 'View More Changelogs',
-    proFeatures: [
-        'Timeline - Add Twitter Timeline.',
-        'Timeline Style - Add style on Timeline feed Height, Width, Scrolling, and Theme.',
-        'Follow Button - Add Twitter Follow Button.',
-        'Follow Button Style - Add Button style color, Background, Font Size, and Padding.',
-        'Timeline - Hide the timeline header and footer.',
-        'Timeline Language: Translate the timeline to any language.',
-        'Button Icon - Add Twitter’s latest icon.',
-        'Tweet Button - Add Tweet Button with tweet text.',
-        'Hashtag - Add a Hashtag with tweet text.',
-        'Video - Add a video from any specific Twitter post.',
-        'Post - Add any specific Twitter post.'
-    ],
 })

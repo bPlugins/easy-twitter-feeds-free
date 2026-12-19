@@ -14,7 +14,6 @@ import TweetButton from './Components/Common/TweetButton';
 import { twitterIcon } from './utils/icons';
 import { types } from './utils/options';
 import { BtnGroup } from '../../bpl-tools/Components';
-import { ProPromoCard } from './Components/ProPromo';
 
 
 const Edit = props => {
@@ -57,7 +56,6 @@ const Edit = props => {
 					<Placeholder icon={twitterIcon('#03A9F4')} instructions={__("Choose a Feed type to get started.", "easy-twitter-feeds")} label={__("Choose a Feed Type", "easy-twitter-feeds")}>
 						<BtnGroup value={type} onChange={val => setAttributes({ type: val })} options={types} />
 					</Placeholder>}
-				<ProPromoCard />
 			</div>
 		</div>
 	</>;

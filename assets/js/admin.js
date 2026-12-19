@@ -1,4 +1,4 @@
-async function eftHandleShortcode(id) {
+async function easyTfHandleShortcode(id) {
 	var input   = document.querySelector('#etfAdminShortcode-' + id + ' input');
 	var tooltip = document.querySelector('#etfAdminShortcode-' + id + ' .tooltip');
 	try {

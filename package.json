@@ -22,27 +22,18 @@
     "format": "wp-scripts format",
     "start": "wp-scripts start --webpack-copy-php",
     "build": "wp-scripts build --webpack-copy-php",
-    "i18n-pot": "wp i18n make-pot . languages/easy-twitter-feeds.pot --exclude=\"src\" && cp ./languages/easy-twitter-feeds.pot ./languages/easy-twitter-feeds-en_US.po",
-    "i18n-json": "wp i18n make-json languages/ --no-purge",
-    "i18n-mo": "wp i18n make-mo languages/",
-    "i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
+    "i18n-pot": "wp i18n make-pot . languages/easy-twitter-feeds.pot --exclude=\"src\"",
+    "i18n": "npm run i18n-pot",
     "plugin-zip": "wp-scripts plugin-zip && zip -dq easy-twitter-feeds.zip easy-twitter-feeds/package.json",
     "find-ds": "find . -name '.DS_Store' -delete",
     "bundle": "npm run lint && npm run build && npm run i18n && npm run find-ds && npm run plugin-zip"
   },
   "dependencies": {
-    "axios": "^1.6.2",
-    "immer": "^10.0.3",
-    "media-icons": "^0.10.0",
-    "plyr-react": "^5.3.0",
-    "react-icons": "^4.12.0",
-    "react-player": "^2.13.0",
-    "react-router-dom": "^7.9.5",
-    "swiper": "^11.0.3",
-    "vidstack": "^1.7.0"
+    "immer": "^11.2.15",
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
-    "@wordpress/scripts": "^27.9.0",
-    "eslint-webpack-plugin": "^4.2.0"
+    "@wordpress/scripts": "^32.2.0",
+    "eslint-webpack-plugin": "^6.0.0"
   }
 }

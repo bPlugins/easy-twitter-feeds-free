@@ -4,6 +4,8 @@
  * Plugin URI:  https://twitter-feed.bplugins.com/
  * Description: You can Embed your Twitter timeline feed, Follow widget anywhere in WordPress using Shortcode.  
  * Version: 1.3.0
+ * Requires at least: 6.6
+ * Requires PHP: 7.4
  * Author: bPlugins LLC
  * Author URI: https://bplugins.com/
  * Text Domain: easy-twitter-feeds
@@ -15,11 +17,7 @@
 // ABS PATH
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
     // Constants
-    if (defined('WP_DEBUG') && WP_DEBUG === true) {
-        define('EASY_TF_VERSION', time());
-    } else {
-        define('EASY_TF_VERSION', '1.3.0');
-    }
+    define( 'EASY_TF_VERSION', '1.3.0' );
     define( 'EASY_TF_DIR_URL', plugin_dir_url( __FILE__ ) );
     define( 'EASY_TF_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -32,10 +30,24 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
             $this->load_classes();
             add_action( 'init', [$this, 'onInit'] );
             add_action('admin_enqueue_scripts', [$this, 'adminEnqueueScripts']);
+            add_action( 'enqueue_block_editor_assets', [$this, 'editorData'] );
         }
 
         function onInit(){
             register_block_type( __DIR__ . '/build' );
+        }
+
+        // The editor's Pro card links here: the dashboard's Pricing tab for admins, the public pricing page for others
+        public function editorData(){
+            $pricing_url = current_user_can( 'manage_options' )
+                ? admin_url( 'edit.php?post_type=easy-twitter-feeds&page=easy-twitter-feeds#/pricing' )
+                : 'https://bplugins.com/products/easy-twitter-feeds/pricing';
+
+            wp_add_inline_script(
+                generate_block_asset_handle( 'etf/twitter-feed', 'editorScript' ),
+                'var easyTfEditor = ' . wp_json_encode( [ 'pricingUrl' => esc_url_raw( $pricing_url ) ] ) . ';',
+                'before'
+            );
         }
 
         public function load_classes(){

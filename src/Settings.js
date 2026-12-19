@@ -32,9 +32,9 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 			clickToCopyRef.current.select?.();
 			document.execCommand('copy'); // eslint-disable-line -- intentional fallback for non-secure (HTTP) contexts
 		}
-		clickToCopyToolTipRef.current.innerHTML = __('Copied Successfully!', 'easy-twitter-feeds');
+		clickToCopyToolTipRef.current.textContent = __('Copied Successfully!', 'easy-twitter-feeds');
 		setTimeout(() => {
-			clickToCopyToolTipRef.current.innerHTML = __('Copy To Clipboard', 'easy-twitter-feeds');
+			clickToCopyToolTipRef.current.textContent = __('Copy To Clipboard', 'easy-twitter-feeds');
 		}, 1500);
 	}
 
@@ -55,7 +55,7 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 
 						<SelectControl
 							className='mt20'
-							label="Type"
+							label={__('Type', 'easy-twitter-feeds')}
 							labelPosition='left'
 							value={type}
 							onChange={val => setAttributes({ type: val })}
@@ -111,7 +111,7 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 		</InspectorControls>}
 
 		<BlockControls>
-			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('Twitter Alignment')} alignmentControls={[
+			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('Twitter Alignment', 'easy-twitter-feeds')} alignmentControls={[
 				{ title: __('Twitter in left', 'easy-twitter-feeds'), align: 'left', icon: 'align-left' },
 				{ title: __('Twitter in center', 'easy-twitter-feeds'), align: 'center', icon: 'align-center' },
 				{ title: __('Twitter in right', 'easy-twitter-feeds'), align: 'right', icon: 'align-right' }

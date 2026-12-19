@@ -37,7 +37,6 @@ class EASY_TF_CustomPost{
 			'show_in_rest'			=> true,							
 			'publicly_queryable'	=> false,
 			'exclude_from_search'	=> true,
-			'menu_position'			=> 14,
 			'menu_icon'				=> 'data:image/svg+xml;base64,' . base64_encode($menuIcon),		
 			'has_archive'			=> false,
 			'hierarchical'			=> false,
@@ -59,18 +58,21 @@ class EASY_TF_CustomPost{
 			return '';	
 		}
 
-		$blocks = parse_blocks( $post->post_content );
-		if ( empty( $blocks[0] ) ) { return ''; }
+		if ( post_password_required( $post ) ) { return ''; }
 
-		ob_start();
-		echo render_block( $blocks[0] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		return ob_get_clean();
+		foreach ( parse_blocks( $post->post_content ) as $block ) {
+			if ( 'etf/twitter-feed' === $block['blockName'] ) {
+				return render_block( $block ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+		}
+
+		return '';
 	}
 
 	function manageETFPostsColumns( $defaults ) {
 		unset( $defaults['date'] );
-		$defaults['shortcode'] = 'ShortCode';
-		$defaults['date'] = 'Date';
+		$defaults['shortcode'] = esc_html__( 'ShortCode', 'easy-twitter-feeds' );
+		$defaults['date'] = esc_html__( 'Date', 'easy-twitter-feeds' );
 		return $defaults;
 	}
 
@@ -79,7 +81,7 @@ class EASY_TF_CustomPost{
 			printf(
 				/* phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped */
 				'<div class="etfAdminShortcode" id="etfAdminShortcode-%1$s">
-					<input value="[etf id=%1$s]" onclick="eftHandleShortcode(%1$s)">
+					<input value="[etf id=%1$s]" onclick="easyTfHandleShortcode(%1$s)">
 					<span class="tooltip">%2$s</span>
 				</div>',
 				esc_attr( $post_ID ),
