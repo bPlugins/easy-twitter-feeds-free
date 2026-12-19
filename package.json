@@ -1,10 +1,19 @@
 {
-  "name": "easy-twitter",
+  "name": "easy-twitter-feeds",
   "version": "0.1.0",
   "description": "Example block scaffolded with Create Block tool.",
   "author": "The WordPress Contributors",
   "license": "GPL-2.0-or-later",
   "main": "build/index.js",
+  "files": [
+    "easy-twitter-feeds.php",
+    "uninstall.php",
+    "readme.txt",
+    "inc/**",
+    "assets/**",
+    "build/**",
+    "languages/**"
+  ],
   "scripts": {
     "packages-update": "wp-scripts packages-update",
     "lint": "eslint src",
@@ -17,7 +26,7 @@
     "i18n-json": "wp i18n make-json languages/ --no-purge",
     "i18n-mo": "wp i18n make-mo languages/",
     "i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
-    "plugin-zip": "wp-scripts plugin-zip",
+    "plugin-zip": "wp-scripts plugin-zip && zip -dq easy-twitter-feeds.zip easy-twitter-feeds/package.json",
     "find-ds": "find . -name '.DS_Store' -delete",
     "bundle": "npm run lint && npm run build && npm run i18n && npm run find-ds && npm run plugin-zip"
   },
