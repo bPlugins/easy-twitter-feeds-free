@@ -13,9 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
 		let attributes;
 		try {
 			attributes = JSON.parse(blockEl.dataset.attributes);
-		} catch (e) {
-			console.error('Easy Twitter Feeds: Failed to parse block attributes', e);
-			return;
+		} catch {
+			return; // Skip blocks with invalid saved attributes.
 		}
 
 		createRoot(blockEl).render(<>

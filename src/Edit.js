@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import { produce } from 'immer';
 import { useBlockProps } from '@wordpress/block-editor';

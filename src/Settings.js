@@ -28,9 +28,9 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 		const val = `[etf id=${currentPostId}]`;
 		try {
 			await navigator.clipboard.writeText(val);
-		} catch (e) {
+		} catch {
 			clickToCopyRef.current.select?.();
-			document.execCommand('copy'); // eslint-disable-line -- intentional fallback for non-secure (HTTP) contexts
+			document.execCommand('copy'); // Fallback for non-secure (HTTP) contexts
 		}
 		clickToCopyToolTipRef.current.textContent = __('Copied Successfully!', 'easy-twitter-feeds');
 		setTimeout(() => {
