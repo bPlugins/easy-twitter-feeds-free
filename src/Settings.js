@@ -13,6 +13,7 @@ import { emUnit, perUnit, pxUnit } from '../../bpl-tools/utils/options';
 
 import { generalStyleTabs, yesNoOptions, themes, types } from './utils/options';
 import { withSelect } from '@wordpress/data';
+import { ProMiniCard } from './Components/ProPromo';
 
 const Settings = ({ attributes, setAttributes, updateObj, currentPostId, currentPostType }) => {
 	const { userName, type, config, alignment, border, shadow, button } = attributes;
@@ -61,7 +62,7 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 							options={types}
 						/>
 
-						<Notice status='premium' isIcon={true}>{__('Post, Video and HashTag types is available in the Premium version.', 'easy-twitter-feeds')}</Notice>
+						<ProMiniCard />
 					</PanelBody>
 
 					{['timeline'].includes(type) && <PanelBody className='bPlPanelBody' title={__('Config', 'easy-twitter-feeds')} initialOpen={false}>

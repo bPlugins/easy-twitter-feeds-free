@@ -25,3 +25,9 @@ export const generalStyleTabs = [
 	{ name: 'general', title: __('General', 'easy-twitter-feeds') },
 	{ name: 'style', title: __('Style', 'easy-twitter-feeds') }
 ];
+
+export const proFeeds = [
+	{ label: __('Post Feed', 'my-social-feeds'), desc: __('Embed any specific tweet/post', 'my-social-feeds'), value: 'post' },
+	{ label: __('Video Feed', 'my-social-feeds'), desc: __('Show video from any tweet', 'my-social-feeds'), value: 'video' },
+	{ label: __('Hashtag Feed', 'my-social-feeds'), desc: __('Quick tweet with a hashtag', 'my-social-feeds'), value: 'tag' },
+];

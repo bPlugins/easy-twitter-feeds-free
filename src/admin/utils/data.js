@@ -9,8 +9,8 @@ export const dashboardInfo = (info) => {
     const proSuffix = isPremium ? ' Pro' : '';
 
     return {
-        name: `Feeds for Twitter${proSuffix}`,
-        displayName: `Feeds for Twitter${proSuffix} - Embed Social Media Posts with Live Updates`,
+        name: `Easy Twitter Feeds${proSuffix}`,
+        displayName: `Easy Twitter Feeds${proSuffix} - Embed Social Media Posts with Live Updates`,
         description: 'Embed Twitter Timeline/Feed, Post, Video, Hashtag, Follow Button, Tweet Button easily. This plugin is lightweight but super powerful.',
         slug,
         version,

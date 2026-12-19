@@ -4,11 +4,26 @@ import './dashboard.scss';
 import App from './Components/App';
 import { dashboardInfo } from './utils/data';
 
+// Reads the JSON printed on the container, renders into it, then removes the attribute
+const mount = (id, render) => {
+    const el = document.getElementById(id);
+    if (!el) {
+        return;
+    }
+
+    let info = {};
+    try {
+        info = JSON.parse(el.dataset.info || '{}');
+    } catch (e) {
+        // eslint-disable-next-line no-console
+        console.warn('Easy Twitter Feeds: Invalid data JSON', e);
+    }
+
+    createRoot(el).render(render(info));
+
+    el.removeAttribute('data-info');
+};
+
 document.addEventListener('DOMContentLoaded', () => {
-    const dashboardEl = document.getElementById('etfDashboard');
-    const info = JSON.parse(dashboardEl.dataset.info);
-
-    createRoot(dashboardEl).render(<App {...dashboardInfo(info)} />);
-
-    dashboardEl.removeAttribute('data-info');
+    mount('etfDashboard', info => <App {...dashboardInfo(info)} />);
 });

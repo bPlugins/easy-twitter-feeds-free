@@ -1,9 +1,9 @@
 === Easy Twitter Feeds – Embed Social Media Posts with Live Updates ===
-Contributors: bplugins, abuhayat, charlescormier, shehabulislam, btechnologies, freemius
+Contributors: bplugins, abuhayat, btechnologies, freemius
 Tags: Twitter Feed, Embed Twitter , X Post, follow button, X
 Requires at least: 6.5
 Tested up to: 7.0
-Stable tag: 1.2.14
+Stable tag: 1.3.0
 Requires PHP: 7.4
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
@@ -170,6 +170,9 @@ No, you don't need to set anything before using the ShortCode.
 
 == Upgrade Notice ==
 
+= 1.2.15 =
+Upgrade to 1.2.15 for the latest UI improvements.
+
 = 1.2.14 - 24 June, 26 =
 * Update: Added new modern dashboard;
 
@@ -218,6 +221,18 @@ No, you don't need to set anything before using the ShortCode.
 * Initial Release
 
 == Changelog ==
+
+= 1.3.0 - 19 December, 2026 =
+* Removed: The Black Friday / Cyber Monday promotion is over, so its deal page, banners and Plugins page link are removed.
+* Removed: The Freemius Lite SDK and its opt-in screen. The plugin no longer asks for usage tracking consent or sends activation data.
+
+= 1.2.16 - 2 December, 2026 =
+* New: Black Friday deal page under the Easy Twitter menu, with live sale prices and a countdown. It shows only until the sale ends, and only on sites without Pro.
+* Update: The Black Friday banners and the link on the Plugins page now open the deal page.
+
+= 1.2.15 - 17 November, 2026 =
+* New: Added Black Friday / Cyber Monday promotional banner and dashboard notifications.
+* Update: Added Black Friday special discount action link and UI enhancements.
 
 = 1.2.14 - 24 June, 26 =
 * Update: Added new modern dashboard;
@@ -275,17 +290,10 @@ No, you don't need to set anything before using the ShortCode.
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
+* Version: v2.3.0 (the build in this release was made from this tag)
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
 * External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
-
-= Freemius Lite SDK =
-
-* **Source:** [https://bplugins.com/](https://bplugins.com/)
-* **GitHub:** [https://github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
-* **License:** GPL-2.0-or-later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
-* **Purpose:** Provides an opt-in consent form for usage tracking and analytics to help improve the plugin. No data is sent before explicit user consent.
-* **External Services:** Communicates with `api.bplugins.com` (activation events) and `wp.freemius.com` (opt-in processing) only after user opt-in. See [bPlugins Privacy Policy](https://bplugins.com/privacy-policy) and [Freemius Privacy Policy](https://freemius.com/privacy/).
 
 == Source Code ==
 
