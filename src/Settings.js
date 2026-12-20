@@ -9,6 +9,7 @@ import { Label, ColorsControl, Typography, ShadowControl } from '../../bpl-tools
 import { BorderControl } from '../../bpl-tools/Components/Deprecated';
 
 import { tabController } from '../../bpl-tools/utils/functions';
+import { sanitizeCSSValue } from '../../bpl-tools/utils/common';
 import { emUnit, perUnit, pxUnit, vhUnit } from '../../bpl-tools/utils/options';
 
 import { generalStyleTabs, yesNoOptions, themes, types } from './utils/options';
@@ -19,6 +20,10 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 	const { userName, type, config, alignment, border, shadow, button } = attributes;
 	const { theme, width, height, scrolling } = config;
 	const { tweetText, icon, typo, colors, padding } = button;
+
+	// Swatches use CSS background, so a saved url() or image-set() would load; show cleaned values only.
+	const cleanColor = v => (undefined === v ? v : sanitizeCSSValue(v));
+	const shownColors = { ...colors, color: cleanColor(colors?.color), bg: cleanColor(colors?.bg), gradient: cleanColor(colors?.gradient) };
 
 	const clickToCopyToolTipRef = useRef(null);
 	const clickToCopyRef = useRef(null);
@@ -98,7 +103,7 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 
 						<Typography className='mt20' label={__('Typography:', 'easy-twitter-feeds')} value={typo} onChange={val => updateObj('button', 'typo', val)} defaults={{ fontSize: { desktop: 14 } }} googleFontsNote={__('This plugin does not load fonts from Google. The chosen font shows only if your theme or the visitor\'s device has it.', 'easy-twitter-feeds')} />
 
-						<ColorsControl className='mt20' label={__('Colors:', 'easy-twitter-feeds')} value={colors} onChange={val => updateObj('button', 'colors', val)} defaults={{ color: "#fff", bg: "#1d9bf0" }} />
+						<ColorsControl className='mt20' label={__('Colors:', 'easy-twitter-feeds')} value={shownColors} onChange={val => updateObj('button', 'colors', val)} defaults={{ color: "#fff", bg: "#1d9bf0" }} />
 
 						<br />
 

@@ -22,8 +22,6 @@ const Edit = props => {
 	const { type } = attributes;
 	const proFeed = proFeeds.find(feed => feed.value === type); // Saved with Pro: free shows nothing for it on the site
 
-	useEffect(() => { clientId && setAttributes({ cId: clientId.substring(0, 10) }); }, [clientId]); // Set & Update clientId to cId
-
 	useEffect(() => tabController(), [isSelected]);
 
 	const updateObj = (object, property, val, childProp = false) => {

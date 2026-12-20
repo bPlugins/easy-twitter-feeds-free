@@ -31,8 +31,8 @@ module.exports = {
 	plugins: [
 		...plugins,
 		new ESLintPlugin(),
-		// bpl-tools' global editor rules (spacing utilities, canvas width) are limited to this plugin's own UI
-		new ScopeBplCssPlugin(['index.css', 'index-rtl.css'])
+		// bpl-tools' editor rules are limited to this plugin's own UI; unused library and dashboard CSS is dropped
+		new ScopeBplCssPlugin()
 	],
 	optimization: {}
 };

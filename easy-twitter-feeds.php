@@ -23,6 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
     require_once EASY_TF_DIR_PATH . 'inc/CustomPost.php';
     require_once EASY_TF_DIR_PATH . 'inc/ShortCode.php';
+    require_once EASY_TF_DIR_PATH . 'inc/LegacyData.php';
     
     class EASY_TF_EASY_TWITTER_FEEDS
     {

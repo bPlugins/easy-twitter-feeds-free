@@ -260,8 +260,10 @@ Upgrade to 1.2.15 for the latest UI improvements.
 = 1.3.0 - 19 December, 2026 =
 * Removed: The Black Friday / Cyber Monday promotion is over, so its deal page, banners and Plugins page link are removed.
 * Removed: The Freemius Lite SDK and its opt-in screen. The plugin no longer asks for usage tracking consent or sends activation data.
+* Removed: Data left by older versions (opt-in options, this plugin's Freemius Lite entries, the dismissed promotion notice) is cleaned up after the update and on uninstall. Other plugins' Freemius Lite data is kept, and feed posts are never deleted.
 * Security: The block's style options are now sanitized before they are written into CSS, and the X username is URL-encoded in the timeline.
 * Security: Shortcode output is escaped, and the admin shortcode preview returns nothing for password-protected feeds.
+* Security: The button colour swatches in the block settings no longer load a URL saved in a colour value.
 * Fixed: The timeline shortcode no longer leaves an unclosed div when the username is empty.
 * New: A Height setting for the timeline block, next to Width.
 * Fixed: A username typed with "@" (e.g. @XDevelopers) now works in the block and the shortcodes.
@@ -272,7 +274,7 @@ Upgrade to 1.2.15 for the latest UI improvements.
 * Changed: Upgrade links open the pricing page inside the plugin dashboard, and Pro-only feed types are clearly marked.
 * Changed: The free block no longer contains the Pro-only timeline header/footer, timeline language and button icon options. The block's timeline always shows its header and footer in English, and buttons use the Twitter icon. The `[timeline]` shortcode still accepts `lang` and `chrome` as before.
 * Changed: The plugin no longer adds site-wide CSS (smooth scrolling, dashicons) to your pages.
-* Changed: Removed unused JavaScript libraries and the bundled en_US translation files.
+* Changed: Removed unused JavaScript libraries, unused editor and dashboard CSS, and the bundled en_US translation files.
 * Added: An External Services section and build-from-source instructions in this readme.
 * Requires WordPress 6.6 and PHP 7.4. Tested up to WordPress 7.2.
 

@@ -3,7 +3,6 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-// Options left by the opt-in screen of versions before 1.3.0.
-delete_option( 'easy-twitter-feeds-opt_in' );
-delete_option( 'easy-twitter-feeds-marketing-allowed' );
-delete_option( 'easy-twitter-feeds-redirect' );
+// Data left by versions before 1.3.0 (opt-in options, Freemius Lite entries, BFCM notice meta). Feed posts are kept.
+require_once __DIR__ . '/inc/LegacyData.php';
+easy_tf_remove_legacy_data();
