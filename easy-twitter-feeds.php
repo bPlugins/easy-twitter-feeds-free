@@ -35,6 +35,14 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
         function onInit(){
             register_block_type( __DIR__ . '/build' );
+
+            // block.json CSS is versioned with the WordPress version, so an update could load cached CSS: use the file time
+            foreach ( [ 'editorStyle' => 'build/index.css', 'style' => 'build/view.css' ] as $field => $file ) {
+                $style = wp_styles()->query( generate_block_asset_handle( 'etf/twitter-feed', $field ), 'registered' );
+                if ( $style && file_exists( EASY_TF_DIR_PATH . $file ) ) {
+                    $style->ver = (string) filemtime( EASY_TF_DIR_PATH . $file );
+                }
+            }
         }
 
         // The editor's Pro card links here: the dashboard's Pricing tab for admins, the public pricing page for others

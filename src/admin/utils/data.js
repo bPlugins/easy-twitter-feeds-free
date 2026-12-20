@@ -68,7 +68,8 @@ export const demoInfo = {
 
 // Plan data for the Pricing and Feature Comparison pages, bundled so the dashboard makes no request.
 // Copied from https://api.bplugins.com/wp-json/bpl/v1/products/14839 on 2026-12-19; refresh it when plans or prices change.
-// One change from the API: "Add Tweet Button with Text" is also listed under Free, because the free plugin has it.
+// Changes from the API, so the lists match what each plugin does: "Add Tweet Button with Text" and the timeline shortcode's
+// lang/chrome attributes are listed under Free too; the block-only Pro options say "in the Block".
 export const productInfo = {
     "id": "14839",
     "plans": [
@@ -92,6 +93,9 @@ export const productInfo = {
                 },
                 {
                     "title": "Add Tweet Button with Text"
+                },
+                {
+                    "title": "Timeline Shortcode: Language &amp; Header/Footer (lang, chrome)"
                 }
             ]
         },
@@ -128,13 +132,16 @@ export const productInfo = {
                     "title": "Style Follow Button Colors &amp; Size"
                 },
                 {
-                    "title": "Hide Timeline Header &amp; Footer"
+                    "title": "Hide Timeline Header &amp; Footer in the Block"
                 },
                 {
-                    "title": "Translate Timeline Language"
+                    "title": "Translate Timeline Language in the Block"
                 },
                 {
-                    "title": "Use Latest Twitter Icon"
+                    "title": "Timeline Shortcode: Language &amp; Header/Footer (lang, chrome)"
+                },
+                {
+                    "title": "Choose the X or Twitter Icon on Buttons"
                 },
                 {
                     "title": "Add Tweet Button with Text"
@@ -183,8 +190,8 @@ export const welcomeInfo = (adminUrl) => ({
                 steps: [
                     {
                         num: 1,
-                        title: 'Add the Easy Twitter Feeds',
-                        body: 'Open the block editor on any post or page. Click the <strong>+</strong> icon in the top-left corner or type <strong>/easy-twitter-feeds</strong> to find and insert the Easy Twitter Feeds block.',
+                        title: 'Add the Twitter Feed Block',
+                        body: 'Open the block editor on any post or page. Click the <strong>+</strong> icon in the top-left corner, search for <strong>Twitter Feed</strong> (or type <strong>/twitter feed</strong> in an empty paragraph) and insert the <strong>Twitter Feed</strong> block.',
                         link: { url: `${adminUrl}post-new.php`, label: 'Open Editor' }
                     },
                     {
@@ -207,20 +214,20 @@ export const welcomeInfo = (adminUrl) => ({
                 steps: [
                     {
                         num: 1,
-                        title: 'Open ShortCode Generator',
-                        body: 'Go to <strong>Easy Twitter Feeds &rsaquo; ShortCode Generator</strong> in your WordPress admin and click <strong>Add New ShortCode</strong>.',
-                        link: { url: `${adminUrl}edit.php?post_type=easy-twitter-feeds`, label: 'ShortCode Generator' }
+                        title: 'Add a New Feed',
+                        body: 'Go to <strong>Easy Twitter &rsaquo; Add New</strong> in your WordPress admin. The new feed opens with a Twitter Feed block.',
+                        link: { url: `${adminUrl}post-new.php?post_type=easy-twitter-feeds`, label: 'Add New' }
                     },
                     {
                         num: 2,
-                        title: 'Select Source Type',
-                        body: 'Choose a feed type: timeline, follow button or tweet button. Hashtag button, single video and single post need Pro.'
+                        title: 'Choose a Feed Type',
+                        body: 'Choose a feed type: timeline, follow button or tweet button, then enter the X username in the block settings. Hashtag button, single video and single post need Pro.'
                     },
 
                     {
                         num: 3,
                         title: 'Publish & Copy the Shortcode',
-                        body: 'Publish the post. Return to the ShortCode Generator list — the shortcode <code>[etf id=2943]</code> is shown in the list table. Click it to copy to clipboard.'
+                        body: 'Publish the feed. Go back to <strong>Easy Twitter &rsaquo; All Easy Twitter</strong>: the feed\'s shortcode (e.g. <code>[etf id=2943]</code>) is in the ShortCode column. Click it to copy it to the clipboard.'
                     },
                     {
                         num: 4,
@@ -236,9 +243,9 @@ export const welcomeInfo = (adminUrl) => ({
                 steps: [
                     {
                         num: 1,
-                        title: 'Create a ShortCode',
-                        body: 'Go to <strong>Easy Twitter Feeds &rsaquo; ShortCode Generator</strong>, click <strong>Add New ShortCode</strong>, configure your layout and query, then publish. Note the shortcode from the list table.',
-                        link: { url: `${adminUrl}edit.php?post_type=easy-twitter-feeds`, label: 'ShortCode Generator' }
+                        title: 'Create a Feed',
+                        body: 'Go to <strong>Easy Twitter &rsaquo; Add New</strong>, choose a feed type, enter the X username, then publish. Copy the feed\'s shortcode from the ShortCode column of <strong>All Easy Twitter</strong>.',
+                        link: { url: `${adminUrl}post-new.php?post_type=easy-twitter-feeds`, label: 'Add New' }
                     },
                     {
                         num: 2,
@@ -248,7 +255,7 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 3,
                         title: 'Enter & Preview',
-                        body: 'Type <code>[etf id=2943]</code> into the widget\'s Shortcode field (replace <em>YOUR_ID</em> with your actual post ID) and click <strong>Preview</strong> to see the posts rendered live.'
+                        body: 'Type <code>[etf id=YOUR_ID]</code> into the widget\'s Shortcode field (replace <em>YOUR_ID</em> with your feed\'s ID) and click <strong>Preview</strong> to see the feed.'
                     }
                 ]
             },
@@ -259,19 +266,19 @@ export const welcomeInfo = (adminUrl) => ({
                 steps: [
                     {
                         num: 1,
-                        title: 'Create a ShortCode',
-                        body: 'Go to <strong>Easy Twitter Feeds &rsaquo; ShortCode Generator</strong>, click <strong>Add New ShortCode</strong>, configure your layout and query, then publish. Note the post ID shown in the list table.',
-                        link: { url: `${adminUrl}edit.php?post_type=easy-twitter-feeds`, label: 'ShortCode Generator' }
+                        title: 'Create a Feed',
+                        body: 'Go to <strong>Easy Twitter &rsaquo; Add New</strong>, choose a feed type, enter the X username, then publish. Note the feed\'s ID from the shortcode in the ShortCode column of <strong>All Easy Twitter</strong>.',
+                        link: { url: `${adminUrl}post-new.php?post_type=easy-twitter-feeds`, label: 'Add New' }
                     },
                     {
                         num: 2,
                         title: 'Open Your Template',
-                        body: 'Open the theme template file where you want to display the posts block — for example <code>single.php</code>, <code>page.php</code>, or a custom template part.'
+                        body: 'Open the theme template file where you want to show the feed — for example <code>single.php</code>, <code>page.php</code>, or a custom template part.'
                     },
                     {
                         num: 3,
                         title: 'Render via do_shortcode',
-                        body: 'Add <code>&lt;?php echo do_shortcode(\'[etf id=YOUR_ID]\'); ?&gt;</code> in your template (replace <em>YOUR_ID</em> with your actual post ID) to render the block on the front end.'
+                        body: 'Add <code>&lt;?php echo do_shortcode(\'[etf id=YOUR_ID]\'); ?&gt;</code> in your template (replace <em>YOUR_ID</em> with your feed\'s ID) to show the feed on the front end.'
                     }
                 ]
             }

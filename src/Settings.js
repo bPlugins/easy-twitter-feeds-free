@@ -41,7 +41,7 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 	return <>
 		{type && <InspectorControls>
 			{currentPostType == "easy-twitter-feeds" && <div className='etfFrontShortcode' >
-				<TextControl value={`[etf id=${currentPostId}]`} className='components-text-control__input' label={__('Copy Shortcode', 'easy-twitter-feeds')} onClick={clickToCopy} ref={clickToCopyRef} />
+				<TextControl value={`[etf id=${currentPostId}]`} className='etfShortcodeField' label={__('Copy Shortcode', 'easy-twitter-feeds')} onClick={clickToCopy} ref={clickToCopyRef} />
 				<span className='tooltip' ref={clickToCopyToolTipRef}>{__('Copy To Clipboard', 'easy-twitter-feeds')}</span>
 			</div>}
 

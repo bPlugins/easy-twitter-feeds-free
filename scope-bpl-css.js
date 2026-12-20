@@ -5,6 +5,7 @@
  * - Spacing utilities (.mt10, .gap5, ...) and the icon-button rule apply only inside this plugin's own editor UI.
  * - The full-width rule applies only to this plugin's block.
  * - The rule that widened the whole editor canvas and the bPlBlockIcon colour (this plugin's icon does not use it) are dropped.
+ * - Rules for library parts this plugin never renders (sale info, help panel, date picker, ...) are dropped.
  */
 const postcss = require('postcss');
 
@@ -17,11 +18,13 @@ const DROP = new Set([
 	'.block-editor-autocompleters__block.is-selected svg.bPlBlockIcon',
 	'.block-editor-list-view-leaf.is-selected svg.bPlBlockIcon',
 ]);
+// Classes that no bundle of this plugin renders: a selector that uses one of them is dead CSS.
+const DEAD = /\.(bPlInspectorInfo|onSale|bPlNowEditing|CalendarDay\w*|DayPickerNavigation\w*|rateUs|bPlAutoTab|bPlToolbar|bplItemTitle|help|helpItem|helpTooltip)(?![\w-])/;
 const FULL_ALIGN = /^(\.block-editor-block-list__block|\.wp-block)(\[data-align=["']?full["']?\])$/;
 
 const rewriteSelector = selector => {
 	const s = selector.trim();
-	if (DROP.has(s)) {
+	if (DROP.has(s) || DEAD.test(s)) {
 		return null;
 	}
 	if (UTILITY.test(s) || '.components-button.has-icon .dashicon' === s) {

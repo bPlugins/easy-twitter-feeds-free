@@ -19,7 +19,7 @@ With this Twitter Feed plugin, you can easily add Twitter timelines to your webs
 
 Enhance user engagement with the Twitter Follow Button feature. With customizable button styles for color, background, font size, and padding, you can create a visually appealing call-to-action that encourages visitors to connect with you on Twitter.
 
-Easy Twitter Feed Pro adds: hiding the timeline header and footer, translating the timeline into any language, and a choice between the X icon and the classic Twitter icon on your buttons.
+Easy Twitter Feed Pro adds these options to the block: hiding the timeline header and footer, translating the timeline into any language, and a choice between the X icon and the classic Twitter icon on your buttons. (In the free plugin, the `[timeline]` shortcode already sets the language and hides the header and footer with its `lang` and `chrome` attributes.)
 
 With Easy Twitter Feed Pro, you can also add a hashtag button and specific Twitter posts directly to your website, providing valuable context and driving engagement. Plus, with the ability to embed videos from specific Twitter posts, you can showcase multimedia content and enrich the user experience.
 
@@ -36,12 +36,13 @@ Seamlessly integrate Twitter content into your WordPress website with Easy Twitt
 - **Follow Button:** Add Twitter Follow Button.
 - **Follow Button Style:** Add Button style color, Background, Font Size, and Padding.
 - **Tweet Button:** Add Tweet Button with tweet text.
+- **Timeline Shortcode:** Set the timeline language and hide the header and footer with the `lang` and `chrome` attributes of `[timeline]`.
 
 
 ### Easy Twitter Feed Pro Features
-- **Timeline:** Hide the timeline header and footer.
-- **Timeline Language:** Translate the timeline to any language.
-- **Button Icon:** Add Twitter's latest icon.
+- **Timeline (block):** Hide the timeline header and footer in the block settings.
+- **Timeline Language (block):** Translate the timeline to any language in the block settings.
+- **Button Icon:** Choose the X icon or the classic Twitter icon on buttons.
 - **Hashtag:** Add a Hashtag with tweet text.
 - **Video:** Add a video from any specific Twitter post.
 - **Post:** Add any specific Twitter post.
@@ -62,6 +63,14 @@ You can Customize the appearance of the timeline by following the ShortCode Belo
 
 * The theme attribute accepts light and dark as a value.
 * In height and width attribute, don’t add PX
+
+Set the timeline language and hide parts of it with the lang and chrome attributes.
+<pre>
+[timeline username="YOUR_USERNAME" lang="fr" chrome="noheader nofooter"]
+</pre>
+
+* lang takes a language code, such as fr, de or es.
+* chrome takes one or more of noheader, nofooter, noborders, noscrollbar and transparent, separated by spaces.
 
 
 #### Twitter Follow Button
@@ -256,10 +265,12 @@ Upgrade to 1.2.15 for the latest UI improvements.
 * Fixed: The timeline shortcode no longer leaves an unclosed div when the username is empty.
 * New: A Height setting for the timeline block, next to Width.
 * Fixed: A username typed with "@" (e.g. @XDevelopers) now works in the block and the shortcodes.
+* Fixed: In the feed editor, the Copy Shortcode field no longer overlaps the General/Style tabs on recent WordPress versions.
+* Fixed: After an update, the block's CSS is no longer loaded from an old cached copy.
 * Changed: The plugin no longer loads fonts from Google. A font chosen in Typography shows only if your theme or the visitor's device has it.
 * Changed: A block saved with a Pro feed type (Post, Video, Hashtag) now shows a short note in the editor and lets you switch to a free feed type.
 * Changed: Upgrade links open the pricing page inside the plugin dashboard, and Pro-only feed types are clearly marked.
-* Changed: The free version no longer contains the Pro-only timeline header/footer, timeline language and button icon options. The timeline always shows its header and footer in English, and buttons use the Twitter icon.
+* Changed: The free block no longer contains the Pro-only timeline header/footer, timeline language and button icon options. The block's timeline always shows its header and footer in English, and buttons use the Twitter icon. The `[timeline]` shortcode still accepts `lang` and `chrome` as before.
 * Changed: The plugin no longer adds site-wide CSS (smooth scrolling, dashicons) to your pages.
 * Changed: Removed unused JavaScript libraries and the bundled en_US translation files.
 * Added: An External Services section and build-from-source instructions in this readme.
