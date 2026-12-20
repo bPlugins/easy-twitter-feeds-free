@@ -101,7 +101,7 @@ class EASY_TF_CustomPost{
 	{
 	   if ($post->post_type == 'easy-twitter-feeds') { 
 		  $url = admin_url("admin.php?action=easy_tf_duplicate_post&post={$post->ID}");
-		  $nonce_url = wp_nonce_url($url, 'etf_duplicate_post_' . $post->ID);
+		  $nonce_url = wp_nonce_url($url, 'easy_tf_duplicate_post_' . $post->ID);
 		  $actions['duplicate'] = sprintf(
 			  '<a href="%s">%s</a>',
 			  esc_url( $nonce_url ),
@@ -119,7 +119,7 @@ class EASY_TF_CustomPost{
 
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         $post_id = absint( wp_unslash( $_GET['post'] ) );
-        check_admin_referer( 'etf_duplicate_post_' . $post_id );
+        check_admin_referer( 'easy_tf_duplicate_post_' . $post_id );
 
         $post = get_post( $post_id );
 		if ( ! $post || 'easy-twitter-feeds' !== $post->post_type ) {

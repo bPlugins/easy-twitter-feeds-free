@@ -24,6 +24,7 @@
     "build": "wp-scripts build --webpack-copy-php",
     "i18n-pot": "wp i18n make-pot . languages/easy-twitter-feeds.pot --exclude=\"src\"",
     "i18n": "npm run i18n-pot",
+    "i18n-check": "node check-pot.js",
     "plugin-zip": "wp-scripts plugin-zip && zip -dq easy-twitter-feeds.zip easy-twitter-feeds/package.json",
     "find-ds": "find . -name '.DS_Store' -delete",
     "bundle": "npm run lint && npm run build && npm run i18n && npm run find-ds && npm run plugin-zip"
@@ -34,6 +35,7 @@
   },
   "devDependencies": {
     "@wordpress/scripts": "^32.2.0",
-    "eslint-webpack-plugin": "^6.0.0"
+    "eslint-webpack-plugin": "^6.0.0",
+    "postcss": "8.5.6"
   }
 }

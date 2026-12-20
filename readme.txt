@@ -51,13 +51,13 @@ Seamlessly integrate Twitter content into your WordPress website with Easy Twitt
 #### Twitter Timeline
 Use the following ShortCode To Embed the Twitter Timeline
 <pre>
-[easy_tf_timeline username="YOUR_USERNAME"]
+[timeline username="YOUR_USERNAME"]
 </pre>
 
 Only the username attribute is Required to Embed a Timeline.
 You can Customize the appearance of the timeline by following the ShortCode Below.
 <pre>
-[easy_tf_timeline username="YOUR_USERNAME" theme="light" width="300" height="400" title="My Timeline"]
+[timeline username="YOUR_USERNAME" theme="light" width="300" height="400" title="My Timeline"]
 </pre>
 
 * The theme attribute accepts light and dark as a value.
@@ -67,18 +67,16 @@ You can Customize the appearance of the timeline by following the ShortCode Belo
 #### Twitter Follow Button
 Use the following ShortCode to Embed a follow button.
 <pre>
-[easy_tf_follow_button username="YOUR_USERNAME"]
+[follow_button username="YOUR_USERNAME"]
 </pre>
 
 You can customize the Follow button according to the ShortCode below…
 <pre>
-[easy_tf_follow_button username="YOUR_USERNAME" size="large" count="false"]
+[follow_button username="YOUR_USERNAME" size="large" count="false"]
 </pre>
 
 * Size attribute accepts large and small as a value,
 * Set count="true" to Display the total Followers Count in the Button.
-
-The older `[timeline]` and `[follow_button]` tags still work on sites where no other plugin uses those names.
 
 
 ### User Feedback
@@ -148,18 +146,11 @@ This plugin uses the services below. It sends nothing to bPlugins.
 
 = X (Twitter) =
 * **What it is:** X's official embeds, which show the timeline and the Follow button.
-* **When:** each time someone opens a page that contains an Easy Twitter Feeds block or the `[easy_tf_timeline]`, `[easy_tf_follow_button]` or `[etf]` shortcode (or the older `[timeline]` and `[follow_button]`). Site visitors trigger it on the front end; editors trigger it when the block previews in the editor.
+* **When:** each time someone opens a page that contains an Easy Twitter Feeds block or the `[timeline]`, `[follow_button]` or `[etf]` shortcode. Site visitors trigger it on the front end; editors trigger it when the block previews in the editor.
 * **What is sent:** the browser loads `https://platform.twitter.com/widgets.js` (shortcodes) or a timeline frame from `https://syndication.twitter.com` (block). X receives the X username you entered, plus the visitor's IP address, browser user agent and the address of the page (referrer), and can read its own cookies.
 * **Buttons:** the block's Follow and Tweet buttons are plain links to `https://twitter.com/intent/...`. Nothing is sent until the visitor clicks one.
 * **Terms of Service:** [https://x.com/en/tos](https://x.com/en/tos)
 * **Privacy Policy:** [https://x.com/en/privacy](https://x.com/en/privacy)
-
-= Google Fonts =
-* **What it is:** Google's font service.
-* **When:** only if you pick a Google font in the block's Button > Typography setting. Then every visitor of a page with that block, and the editor preview, loads it.
-* **What is sent:** the browser loads the font's CSS from `https://fonts.googleapis.com` and the font files from `https://fonts.gstatic.com`, which sends the visitor's IP address, browser user agent and the page address (referrer).
-* **Terms of Service:** [https://developers.google.com/terms](https://developers.google.com/terms)
-* **Privacy Policy:** [https://policies.google.com/privacy](https://policies.google.com/privacy)
 
 = WordPress.org =
 * **What it is:** the WordPress.org plugin directory, which hosts this plugin's icon.
@@ -173,6 +164,8 @@ This plugin uses the services below. It sends nothing to bPlugins.
 * **What is sent:** the link to `https://checkout.freemius.com` carries the product ID (14839), the plan ID, the number of sites and the billing cycle. Anything else, such as name, email and payment details, is only what the buyer types into the checkout.
 * **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
 * **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)
+
+The plugin never loads Google Fonts. Picking a font in the block's Button > Typography setting only writes the font's name into the button's CSS; the font shows only if your theme or the visitor's device already has it.
 
 Other addresses in the plugin, such as the bplugins.com documentation, support and demo pages, are ordinary links that open only when you click them.
 
@@ -193,8 +186,13 @@ No, you don't need to set anything before using the ShortCode.
 
 == Screenshots ==
 
-1. Dark Theme
-2. Light Theme
+1. Search for "easy twitter" in the block inserter and add the Twitter Feed block.
+2. The Easy Twitter menu. Click Add New to create a feed.
+3. Choose a feed type: Timeline, Follow Button or Tweet Button.
+4. Enter the X username and pick the type in the block settings. Copy the feed's shortcode from the top of the sidebar.
+5. Copy a feed's shortcode from the Easy Twitter list.
+6. Paste the shortcode into a Shortcode block on any page or post.
+7. The timeline on the front end.
 
 == Upgrade Notice ==
 
@@ -256,8 +254,12 @@ Upgrade to 1.2.15 for the latest UI improvements.
 * Security: The block's style options are now sanitized before they are written into CSS, and the X username is URL-encoded in the timeline.
 * Security: Shortcode output is escaped, and the admin shortcode preview returns nothing for password-protected feeds.
 * Fixed: The timeline shortcode no longer leaves an unclosed div when the username is empty.
-* New: Prefixed shortcodes [easy_tf_timeline] and [easy_tf_follow_button]. The old [timeline] and [follow_button] tags still work.
+* New: A Height setting for the timeline block, next to Width.
+* Fixed: A username typed with "@" (e.g. @XDevelopers) now works in the block and the shortcodes.
+* Changed: The plugin no longer loads fonts from Google. A font chosen in Typography shows only if your theme or the visitor's device has it.
+* Changed: A block saved with a Pro feed type (Post, Video, Hashtag) now shows a short note in the editor and lets you switch to a free feed type.
 * Changed: Upgrade links open the pricing page inside the plugin dashboard, and Pro-only feed types are clearly marked.
+* Changed: The free version no longer contains the Pro-only timeline header/footer, timeline language and button icon options. The timeline always shows its header and footer in English, and buttons use the Twitter icon.
 * Changed: The plugin no longer adds site-wide CSS (smooth scrolling, dashicons) to your pages.
 * Changed: Removed unused JavaScript libraries and the bundled en_US translation files.
 * Added: An External Services section and build-from-source instructions in this readme.
@@ -325,15 +327,19 @@ You can find the source code, report bugs, and contribute to the development of 
 
 = Libraries =
 
-* bpl-tools v2.3.0 ([GitHub](https://github.com/bPlugins/bpl-tools), GPL-2.0-or-later): bPlugins' shared editor controls and admin dashboard components, compiled into `build/`. It makes no requests of its own; the services it can reach are listed under External Services.
+* bpl-tools ([GitHub](https://github.com/bPlugins/bpl-tools), GPL-2.0-or-later): bPlugins' shared editor controls and admin dashboard components, compiled into `build/`. It makes no requests of its own; the services it can reach are listed under External Services.
+* immer 11.2.15 ([GitHub](https://github.com/immerjs/immer), MIT): immutable updates of block settings in the editor, compiled into `build/index.js`. bpl-tools' controls use the same copy.
+* React Router 7.18.8 (the `react-router-dom` package, [GitHub](https://github.com/remix-run/react-router), MIT): page navigation in the Demo and Help dashboard, compiled into `build/admin-dashboard.js`.
+
+The front-end script (`build/view.js`) contains no third-party library. React and the other `@wordpress/*` packages are not bundled: the plugin uses the copies that ship with WordPress.
 
 = Building from source =
 
 The `build/` folder is compiled from `src/` with @wordpress/scripts. The source also imports shared components from bpl-tools, which must sit next to this plugin's folder with the name `bpl-tools`.
 
-1. Clone both repositories side by side, at the tags used for this release:
+1. Clone both repositories side by side, at the commits used for this release:
    `git clone --branch v1.3.0 https://github.com/bPlugins/easy-twitter-feeds-free.git easy-twitter-feeds`
-   `git clone --branch v2.3.0 https://github.com/bPlugins/bpl-tools.git bpl-tools`
+   `git clone https://github.com/bPlugins/bpl-tools.git bpl-tools && git -C bpl-tools checkout ea94a1f9dfd0280557a178f4ee613d663de06062`
 2. Install bpl-tools' dependencies: `cd bpl-tools && npm install --legacy-peer-deps` (one of its packages, react-sortable-hoc, still lists React 17 as a peer)
 3. Install this plugin's dependencies: `cd ../easy-twitter-feeds && npm ci`
 4. Build: `npm run build` (or `npm run bundle` to also make the plugin zip).

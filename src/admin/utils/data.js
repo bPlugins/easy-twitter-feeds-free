@@ -44,27 +44,22 @@ export const demoInfo = {
     demos: [
         {
             title: 'Follow Button',
-            type: 'iframe',
             url: 'https://bblockswp.com/demo/twitter-follow-button/'
         },
         {
             title: 'Tweet Button',
-            type: 'iframe',
             url: 'https://bblockswp.com/demo/twitter-tweet-button/'
         },
         {
             title: 'Hashtag Button (Pro)',
-            type: 'iframe',
             url: 'https://bblockswp.com/demo/twitter-has-tag-button/'
         },
         {
             title: 'Single Video (Pro)',
-            type: 'iframe',
             url: 'https://bblockswp.com/demo/single-demo/'
         },
         {
             title: 'Single Post (Pro)',
-            type: 'iframe',
             url: 'https://bblockswp.com/demo/twitter-single-post/'
         },
 

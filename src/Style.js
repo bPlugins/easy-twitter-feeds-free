@@ -36,7 +36,6 @@ const Style = ({ attributes, id }) => {
 
 	return <style dangerouslySetInnerHTML={{
 		__html: `
-		${getTypoCSS('', typo)?.googleFontLink}
 		${getTypoCSS(`${blockSl} .etfButton`, typo)?.styles}
 
 		${mainSl}{

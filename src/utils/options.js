@@ -1,5 +1,4 @@
 import { __ } from '@wordpress/i18n';
-import { XIcon, twitterIcon } from './icons';
 
 
 export const types = [
@@ -10,10 +9,6 @@ export const types = [
 export const themes = [
 	{ label: __('Dark', 'easy-twitter-feeds'), value: 'dark' },
 	{ label: __('Light', 'easy-twitter-feeds'), value: 'light' }
-];
-export const twitterIcons = [
-	{ label: __('Twitter Icon', 'easy-twitter-feeds'), value: 'tIcon', icon: twitterIcon() },
-	{ label: __('X Icon', 'easy-twitter-feeds'), value: 'xIcon', icon: XIcon() }
 ];
 export const yesNoOptions = [
 	{ label: __('Yes', 'easy-twitter-feeds'), value: 'yes' },

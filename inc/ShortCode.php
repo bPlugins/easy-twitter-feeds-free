@@ -3,16 +3,9 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 class EASY_TF_ShortCode{
 	public function __construct(){
 		add_action( 'wp_enqueue_scripts', [$this, 'registerScripts'] );
-		add_shortcode( 'easy_tf_timeline', [$this, 'timelineShortCode'] );
-		add_shortcode( 'easy_tf_follow_button', [$this, 'followButtonShortCode'] );
-
-		// Old tags, kept so pages that already use them keep working; skipped if another plugin owns them
-		if ( ! shortcode_exists( 'timeline' ) ) {
-			add_shortcode( 'timeline', [$this, 'timelineShortCode'] );
-		}
-		if ( ! shortcode_exists( 'follow_button' ) ) {
-			add_shortcode( 'follow_button', [$this, 'followButtonShortCode'] );
-		}
+		// Shortcode names are kept as released, so pages that already use them keep working
+		add_shortcode( 'timeline', [$this, 'timelineShortCode'] );
+		add_shortcode( 'follow_button', [$this, 'followButtonShortCode'] );
 	}
  
     function registerScripts(){
@@ -30,7 +23,7 @@ class EASY_TF_ShortCode{
             'lang' => null,		
             'chrome' => null,
         ), $atts );
-        $username = $a['username'];
+        $username = ltrim( trim( (string) $a['username'] ), '@' );
         $width = $a['width'];
         $height = $a['height'];
         $theme = $a['theme'];
@@ -60,7 +53,7 @@ class EASY_TF_ShortCode{
             'size' => null,
             'count' => null,
         ), $atts );
-        $username = $a['username'];
+        $username = ltrim( trim( (string) $a['username'] ), '@' );
         $size = $a['size'];
         $count = $a['count'];
     

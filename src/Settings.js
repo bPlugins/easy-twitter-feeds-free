@@ -5,11 +5,11 @@ import { PanelBody, TabPanel, TextControl, SelectControl, __experimentalUnitCont
 import { produce } from 'immer';
 
 // Settings Components
-import { Label, ColorsControl, Typography, ShadowControl, Notice } from '../../bpl-tools/Components';
+import { Label, ColorsControl, Typography, ShadowControl } from '../../bpl-tools/Components';
 import { BorderControl } from '../../bpl-tools/Components/Deprecated';
 
 import { tabController } from '../../bpl-tools/utils/functions';
-import { emUnit, perUnit, pxUnit } from '../../bpl-tools/utils/options';
+import { emUnit, perUnit, pxUnit, vhUnit } from '../../bpl-tools/utils/options';
 
 import { generalStyleTabs, yesNoOptions, themes, types } from './utils/options';
 import { withSelect } from '@wordpress/data';
@@ -17,7 +17,7 @@ import { ProMiniCard } from './Components/ProPromo';
 
 const Settings = ({ attributes, setAttributes, updateObj, currentPostId, currentPostType }) => {
 	const { userName, type, config, alignment, border, shadow, button } = attributes;
-	const { theme, width, scrolling } = config;
+	const { theme, width, height, scrolling } = config;
 	const { tweetText, icon, typo, colors, padding } = button;
 
 	const clickToCopyToolTipRef = useRef(null);
@@ -45,7 +45,7 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 				<span className='tooltip' ref={clickToCopyToolTipRef}>{__('Copy To Clipboard', 'easy-twitter-feeds')}</span>
 			</div>}
 
-			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>{tab => <>
+			<TabPanel className='bPlTabPanel easyTfTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>{tab => <>
 				{'general' === tab.name && <>
 					<PanelBody className='bPlPanelBody' title={__('Twitter Feed', 'easy-twitter-feeds')}>
 						{['timeline', 'follow', 'tweet'].includes(type) && <>
@@ -68,11 +68,11 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 					{['timeline'].includes(type) && <PanelBody className='bPlPanelBody' title={__('Config', 'easy-twitter-feeds')} initialOpen={false}>
 						<UnitControl label={__('Width:', 'easy-twitter-feeds')} labelPosition='left' value={width} onChange={val => updateObj('config', 'width', val)} units={[pxUnit(610), emUnit(35), perUnit(100)]} />
 
+						<UnitControl className='mt20' label={__('Height:', 'easy-twitter-feeds')} labelPosition='left' value={height} onChange={val => updateObj('config', 'height', val)} units={[pxUnit(500), emUnit(30), vhUnit(80)]} />
+
 						<SelectControl className='mt20' label={__('Scrolling?', 'easy-twitter-feeds')} labelPosition='left' value={scrolling} onChange={val => updateObj('config', 'scrolling', val)} options={yesNoOptions} />
 
 						<SelectControl className='mt20' label={__('Theme', 'easy-twitter-feeds')} labelPosition='left' value={theme} onChange={val => updateObj('config', 'theme', val)} options={themes} />
-
-						<Notice status='premium' isIcon={true}>{__('Show Header, Show Footer and Language settings are available in the Premium version.', 'easy-twitter-feeds')}</Notice>
 					</PanelBody>}
 
 					{['tweet'].includes(type) && <PanelBody className='bPlPanelBody addRemoveItems editItem' title={__('Tweet Button', 'easy-twitter-feeds')}>
@@ -96,15 +96,13 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 
 						<UnitControl className='mt20' label={__('Icon Height:', 'easy-twitter-feeds')} labelPosition='left' value={icon.height} onChange={val => updateObj('button', 'icon', val, 'height')} units={[pxUnit(20)]} />
 
-						<Typography className='mt20' label={__('Typography:', 'easy-twitter-feeds')} value={typo} onChange={val => updateObj('button', 'typo', val)} defaults={{ fontSize: { desktop: 14 } }} />
+						<Typography className='mt20' label={__('Typography:', 'easy-twitter-feeds')} value={typo} onChange={val => updateObj('button', 'typo', val)} defaults={{ fontSize: { desktop: 14 } }} googleFontsNote={__('This plugin does not load fonts from Google. The chosen font shows only if your theme or the visitor\'s device has it.', 'easy-twitter-feeds')} />
 
 						<ColorsControl className='mt20' label={__('Colors:', 'easy-twitter-feeds')} value={colors} onChange={val => updateObj('button', 'colors', val)} defaults={{ color: "#fff", bg: "#1d9bf0" }} />
 
 						<br />
 
 						<BoxControl label={__('Padding:', 'easy-twitter-feeds')} value={padding} onChange={val => updateObj('button', 'padding', val)} resetValues={{ top: "6px", right: "10px", bottom: "6px", left: "10px" }} />
-
-						<Notice status='premium' isIcon={true}>{__('Icon(X Icon, Twitter Icon) settings are available in the Premium version.', 'easy-twitter-feeds')}</Notice>
 					</PanelBody>}
 				</>}
 			</>}</TabPanel>

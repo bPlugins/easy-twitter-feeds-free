@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-19T09:44:47+00:00\n"
+"POT-Creation-Date: 2026-12-20T05:23:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: easy-twitter-feeds\n"
@@ -39,8 +39,8 @@ msgstr ""
 msgid "https://bplugins.com/"
 msgstr ""
 
-#: inc/admin-menu.php:23
-#: inc/admin-menu.php:24
+#: inc/admin-menu.php:26
+#: inc/admin-menu.php:27
 msgid "Demo and Help"
 msgstr ""
 
@@ -101,8 +101,8 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
-#: inc/ShortCode.php:51
-#: inc/ShortCode.php:74
+#: inc/ShortCode.php:44
+#: inc/ShortCode.php:67
 msgid "You must enter your Twitter handle in the username attribute of the shortcode."
 msgstr ""
 
@@ -498,7 +498,7 @@ msgid "Free vs Pro at a glance"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Ready to unlock everything?"
+msgid "Want the Pro features?"
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -510,7 +510,7 @@ msgid "Get Pro now →"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "See exactly what unlocks when you upgrade."
+msgid "See what Pro adds to the free plugin."
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -1194,14 +1194,6 @@ msgid "Light"
 msgstr ""
 
 #: build/index.js:1
-msgid "Twitter Icon"
-msgstr ""
-
-#: build/index.js:1
-msgid "X Icon"
-msgstr ""
-
-#: build/index.js:1
 msgid "Yes"
 msgstr ""
 
@@ -1266,15 +1258,15 @@ msgid "Config"
 msgstr ""
 
 #: build/index.js:1
+msgid "Height:"
+msgstr ""
+
+#: build/index.js:1
 msgid "Scrolling?"
 msgstr ""
 
 #: build/index.js:1
 msgid "Theme"
-msgstr ""
-
-#: build/index.js:1
-msgid "Show Header, Show Footer and Language settings are available in the Premium version."
 msgstr ""
 
 #: build/index.js:1
@@ -1298,11 +1290,11 @@ msgid "Icon Height:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Padding:"
+msgid "This plugin does not load fonts from Google. The chosen font shows only if your theme or the visitor's device has it."
 msgstr ""
 
 #: build/index.js:1
-msgid "Icon(X Icon, Twitter Icon) settings are available in the Premium version."
+msgid "Padding:"
 msgstr ""
 
 #: build/index.js:1
@@ -1319,6 +1311,14 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Twitter in right"
+msgstr ""
+
+#: build/index.js:1
+msgid "This feed type comes with Easy Twitter Feeds Pro. The free plugin shows nothing for it on your site. Choose a free feed type instead:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Get Pro"
 msgstr ""
 
 #: build/index.js:1

@@ -11,8 +11,11 @@ class EASY_TF_AdminMenu
     public function adminEnqueueScripts($hook)
     {
         if( strpos( $hook, 'easy-twitter-feeds_page_easy-twitter-feeds' ) !== false ){
-            wp_enqueue_style( 'easy-tf-admin-dashboard',EASY_TF_DIR_URL . 'build/admin-dashboard.css', [], EASY_TF_VERSION );
-            wp_enqueue_script( 'easy-tf-admin-dashboard', EASY_TF_DIR_URL . 'build/admin-dashboard.js', [ 'wp-element', 'wp-data', 'wp-api', 'wp-util', 'wp-i18n' ], EASY_TF_VERSION, true );
+            $asset = require EASY_TF_DIR_PATH . 'build/admin-dashboard.asset.php';
+
+            wp_enqueue_style( 'easy-tf-admin-dashboard', EASY_TF_DIR_URL . 'build/admin-dashboard.css', [], $asset['version'] );
+            wp_style_add_data( 'easy-tf-admin-dashboard', 'rtl', 'replace' );
+            wp_enqueue_script( 'easy-tf-admin-dashboard', EASY_TF_DIR_URL . 'build/admin-dashboard.js', $asset['dependencies'], $asset['version'], true );
             wp_set_script_translations( 'easy-tf-admin-dashboard', 'easy-twitter-feeds', EASY_TF_DIR_PATH . 'languages' );
         }
     }

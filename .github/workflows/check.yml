@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 env:
-  # The bpl-tools tag this release is built with (see readme.txt, "Building from source")
-  BPL_TOOLS_REF: v2.3.0
+  # The bpl-tools commit this release is built with (see readme.txt, "Building from source")
+  BPL_TOOLS_REF: ea94a1f9dfd0280557a178f4ee613d663de06062
 
 jobs:
   php:
@@ -79,6 +79,29 @@ jobs:
           npm run plugin-zip
           mkdir -p ../dist
           unzip -q easy-twitter-feeds.zip -d ../dist
+
+      # The committed build/ must be exactly what the source builds to (readme "Building from source")
+      - name: Committed build matches the source
+        working-directory: easy-twitter-feeds
+        run: |
+          if [ -n "$(git status --porcelain -- build/)" ]; then
+            git status --short -- build/
+            git diff --stat -- build/
+            echo "::error::build/ is out of date: run npm run build and commit it."
+            exit 1
+          fi
+
+      # The translation template must list exactly the strings in the PHP and the freshly built JS
+      - name: Install WP-CLI
+        run: |
+          mkdir -p "$HOME/bin"
+          curl -sSfL -o "$HOME/bin/wp" https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+          chmod +x "$HOME/bin/wp"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Translation template is up to date
+        working-directory: easy-twitter-feeds
+        run: npm run i18n-check
 
       # WordPress.org's Plugin Check, including its PHPCS-based security and coding checks, on the zip's contents
       - uses: wordpress/plugin-check-action@v1

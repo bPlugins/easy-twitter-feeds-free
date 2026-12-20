@@ -12,13 +12,15 @@ import Timeline from './Components/Common/Timeline';
 import FollowButton from './Components/Common/FollowButton';
 import TweetButton from './Components/Common/TweetButton';
 import { twitterIcon } from './utils/icons';
-import { types } from './utils/options';
+import { types, proFeeds } from './utils/options';
+import { pricingUrl } from './utils/functions';
 import { BtnGroup } from '../../bpl-tools/Components';
 
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId, isSelected } = props;
 	const { type } = attributes;
+	const proFeed = proFeeds.find(feed => feed.value === type); // Saved with Pro: free shows nothing for it on the site
 
 	useEffect(() => { clientId && setAttributes({ cId: clientId.substring(0, 10) }); }, [clientId]); // Set & Update clientId to cId
 
@@ -46,7 +48,10 @@ const Edit = props => {
 			<Style attributes={attributes} id={id} />
 
 			<div className={`etfTwitterFeed`}>
-				{type ? <>
+				{proFeed ? <Placeholder icon={twitterIcon('#03A9F4')} label={proFeed.label} instructions={__('This feed type comes with Easy Twitter Feeds Pro. The free plugin shows nothing for it on your site. Choose a free feed type instead:', 'easy-twitter-feeds')}>
+					<BtnGroup value={type} onChange={val => setAttributes({ type: val })} options={types} />
+					<a className='easyTfProLink' href={pricingUrl()} target='_blank' rel='noopener noreferrer'>{__('Get Pro', 'easy-twitter-feeds')}</a>
+				</Placeholder> : type ? <>
 					{type == "timeline" && <div className="twitter_iframe">
 						<Timeline attributes={attributes} />
 					</div>}
