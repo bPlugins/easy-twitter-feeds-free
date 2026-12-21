@@ -50,7 +50,7 @@ const Edit = props => {
 					<BtnGroup value={type} onChange={val => setAttributes({ type: val })} options={types} />
 					<a className='easyTfProLink' href={pricingUrl()} target='_blank' rel='noopener noreferrer'>{__('Get Pro', 'easy-twitter-feeds')}</a>
 				</Placeholder> : type ? <>
-					{type == "timeline" && <div className="twitter_iframe">
+					{type == "timeline" && <div className="easyTfTimelineFrame">
 						<Timeline attributes={attributes} />
 					</div>}
 					{type == "follow" && <FollowButton attributes={attributes} />}

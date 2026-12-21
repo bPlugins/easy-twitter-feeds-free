@@ -47,7 +47,7 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 		{type && <InspectorControls>
 			{currentPostType == "easy-twitter-feeds" && <div className='etfFrontShortcode' >
 				<TextControl value={`[etf id=${currentPostId}]`} className='etfShortcodeField' label={__('Copy Shortcode', 'easy-twitter-feeds')} onClick={clickToCopy} ref={clickToCopyRef} />
-				<span className='tooltip' ref={clickToCopyToolTipRef}>{__('Copy To Clipboard', 'easy-twitter-feeds')}</span>
+				<span className='easyTfTooltip' ref={clickToCopyToolTipRef}>{__('Copy To Clipboard', 'easy-twitter-feeds')}</span>
 			</div>}
 
 			<TabPanel className='bPlTabPanel easyTfTabPanel' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>{tab => <>

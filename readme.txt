@@ -43,7 +43,7 @@ Seamlessly integrate Twitter content into your WordPress website with Easy Twitt
 - **Timeline (block):** Hide the timeline header and footer in the block settings.
 - **Timeline Language (block):** Translate the timeline to any language in the block settings.
 - **Button Icon:** Choose the X icon or the classic Twitter icon on buttons.
-- **Hashtag:** Add a Hashtag with tweet text.
+- **Hashtag Button:** A separate button that opens a new post with your hashtag and text (Post #hashtag).
 - **Video:** Add a video from any specific Twitter post.
 - **Post:** Add any specific Twitter post.
 
@@ -274,6 +274,7 @@ Upgrade to 1.2.15 for the latest UI improvements.
 * Changed: Upgrade links open the pricing page inside the plugin dashboard, and Pro-only feed types are clearly marked.
 * Changed: The free block no longer contains the Pro-only timeline header/footer, timeline language and button icon options. The block's timeline always shows its header and footer in English, and buttons use the Twitter icon. The `[timeline]` shortcode still accepts `lang` and `chrome` as before.
 * Changed: The plugin no longer adds site-wide CSS (smooth scrolling, dashicons) to your pages.
+* Changed: The timeline frame and the Copy Shortcode tooltip now use prefixed class names (easyTfTimelineFrame, easyTfTooltip) instead of twitter_iframe and tooltip. If your custom CSS targets the old names, update it.
 * Changed: Removed unused JavaScript libraries, unused editor and dashboard CSS, and the bundled en_US translation files.
 * Added: An External Services section and build-from-source instructions in this readme.
 * Requires WordPress 6.6 and PHP 7.4. Tested up to WordPress 7.2.

@@ -2,7 +2,7 @@ $primaryColor: #4527a4;
 
 .wp-block-etf-twitter-feed {
 	.etfTwitterFeed {
-		.twitter_iframe {
+		.easyTfTimelineFrame {
 			position: relative !important;
 
 			&::after {
@@ -45,7 +45,7 @@ $primaryColor: #4527a4;
 		margin-bottom: 0;
 	}
 
-	.tooltip {
+	.easyTfTooltip {
 		visibility: hidden;
 		width: 140px;
 		background-color: $primaryColor;
@@ -73,7 +73,7 @@ $primaryColor: #4527a4;
 		}
 	}
 
-	&:hover .tooltip {
+	&:hover .easyTfTooltip {
 		visibility: visible;
 		opacity: 1;
 	}

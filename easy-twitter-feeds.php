@@ -68,8 +68,8 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
             global $post_type;
 
             if ( $post_type === 'easy-twitter-feeds' ) {
-                wp_enqueue_style( 'easy-tf-admin', EASY_TF_DIR_URL . 'assets/css/admin.css', [], EASY_TF_VERSION );
-                wp_enqueue_script( 'easy-tf-admin', EASY_TF_DIR_URL . 'assets/js/admin.js', ['wp-i18n'], EASY_TF_VERSION, true );
+                wp_enqueue_style( 'easy-tf-admin', EASY_TF_DIR_URL . 'assets/css/admin.css', [], (string) filemtime( EASY_TF_DIR_PATH . 'assets/css/admin.css' ) );
+                wp_enqueue_script( 'easy-tf-admin', EASY_TF_DIR_URL . 'assets/js/admin.js', ['wp-i18n'], (string) filemtime( EASY_TF_DIR_PATH . 'assets/js/admin.js' ), true );
             }
         }
     }

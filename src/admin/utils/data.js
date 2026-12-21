@@ -147,7 +147,7 @@ export const productInfo = {
                     "title": "Add Tweet Button with Text"
                 },
                 {
-                    "title": "Add Hashtag to Tweet Text"
+                    "title": "Hashtag Button (Post #hashtag)"
                 },
                 {
                     "title": "Embed Twitter Post Videos"

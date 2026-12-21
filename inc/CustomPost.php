@@ -82,7 +82,7 @@ class EASY_TF_CustomPost{
 				/* phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped */
 				'<div class="etfAdminShortcode" id="etfAdminShortcode-%1$s">
 					<input value="[etf id=%1$s]" onclick="easyTfHandleShortcode(%1$s)">
-					<span class="tooltip">%2$s</span>
+					<span class="easyTfTooltip">%2$s</span>
 				</div>',
 				esc_attr( $post_ID ),
 				esc_html__( 'Copy To Clipboard', 'easy-twitter-feeds' )
