@@ -10,11 +10,11 @@ const plugins = defaultConfig.plugins.filter(p => {
 	return true;
 });
 
-// Babel steps for bpl-tools code: free-plugin wording (bpl-tools-text.babel.js), text domain (i18n-domain.babel.js)
+// Babel step for bpl-tools code: this plugin's text domain (i18n-domain.babel.js)
 const rules = defaultConfig.module.rules.map(rule => {
 	const use = Array.isArray(rule.use) ? rule.use.map(item => {
 		if (!item?.loader?.includes('babel-loader')) return item;
-		return { ...item, options: { ...item.options, plugins: [...(item.options?.plugins || []), require.resolve('./bpl-tools-text.babel.js'), require.resolve('./i18n-domain.babel.js')] } };
+		return { ...item, options: { ...item.options, plugins: [...(item.options?.plugins || []), require.resolve('./i18n-domain.babel.js')] } };
 	}) : rule.use;
 	return { ...rule, use };
 });

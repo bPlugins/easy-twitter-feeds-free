@@ -11,7 +11,7 @@ permissions:
 
 env:
   # The bpl-tools commit this release is built with (see readme.txt, "Building from source")
-  BPL_TOOLS_REF: ea94a1f9dfd0280557a178f4ee613d663de06062
+  BPL_TOOLS_REF: 0a9d0dca8d22b4146aac65b1f96096c6ba769d2b
 
 jobs:
   php:
@@ -62,7 +62,7 @@ jobs:
 
       - name: Install bpl-tools packages
         working-directory: bpl-tools
-        run: npm install --no-audit --no-fund --legacy-peer-deps
+        run: npm install --no-audit --no-fund
 
       - name: Install plugin packages
         working-directory: easy-twitter-feeds

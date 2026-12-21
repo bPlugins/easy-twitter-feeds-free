@@ -269,6 +269,7 @@ Upgrade to 1.2.15 for the latest UI improvements.
 * Fixed: A username typed with "@" (e.g. @XDevelopers) now works in the block and the shortcodes.
 * Fixed: In the feed editor, the Copy Shortcode field no longer overlaps the General/Style tabs on recent WordPress versions.
 * Fixed: After an update, the block's CSS is no longer loaded from an old cached copy.
+* Fixed: Choosing a feed type (Timeline, Follow Button, Tweet Button) in a new feed or an unselected block now works on the first click.
 * Changed: The plugin no longer loads fonts from Google. A font chosen in Typography shows only if your theme or the visitor's device has it.
 * Changed: A block saved with a Pro feed type (Post, Video, Hashtag) now shows a short note in the editor and lets you switch to a free feed type.
 * Changed: Upgrade links open the pricing page inside the plugin dashboard, and Pro-only feed types are clearly marked.
@@ -353,8 +354,8 @@ The `build/` folder is compiled from `src/` with @wordpress/scripts. The source 
 
 1. Clone both repositories side by side, at the commits used for this release:
    `git clone --branch v1.3.0 https://github.com/bPlugins/easy-twitter-feeds-free.git easy-twitter-feeds`
-   `git clone https://github.com/bPlugins/bpl-tools.git bpl-tools && git -C bpl-tools checkout ea94a1f9dfd0280557a178f4ee613d663de06062`
-2. Install bpl-tools' dependencies: `cd bpl-tools && npm install --legacy-peer-deps` (one of its packages, react-sortable-hoc, still lists React 17 as a peer)
+   `git clone https://github.com/bPlugins/bpl-tools.git bpl-tools && git -C bpl-tools checkout 0a9d0dca8d22b4146aac65b1f96096c6ba769d2b`
+2. Install bpl-tools' dependencies: `cd bpl-tools && npm install`
 3. Install this plugin's dependencies: `cd ../easy-twitter-feeds && npm ci`
 4. Build: `npm run build` (or `npm run bundle` to also make the plugin zip).
 

@@ -7,15 +7,20 @@ import { tabController } from '../../bpl-tools/utils/functions';
 
 import Settings from './Settings';
 import Style from './Style';
-import { Placeholder } from '@wordpress/components';
+import { Button, Placeholder } from '@wordpress/components';
 import Timeline from './Components/Common/Timeline';
 import FollowButton from './Components/Common/FollowButton';
 import TweetButton from './Components/Common/TweetButton';
 import { twitterIcon } from './utils/icons';
 import { types, proFeeds } from './utils/options';
 import { pricingUrl } from './utils/functions';
-import { BtnGroup } from '../../bpl-tools/Components';
 
+
+// Defined once, outside Edit: bpl-tools' BtnGroup rebuilds its buttons on every render, so the first click
+// on an unselected block (which selects it and re-renders) was lost and had to be repeated.
+const TypeButtons = ({ onChange }) => <div role='group' className='components-button-group bPlBtnGroup'>
+	{types.map(({ label, value }) => <Button key={value} size='compact' onClick={() => onChange(value)}>{label}</Button>)}
+</div>;
 
 const Edit = props => {
 	const { attributes, setAttributes, clientId, isSelected } = props;
@@ -47,7 +52,7 @@ const Edit = props => {
 
 			<div className={`etfTwitterFeed`}>
 				{proFeed ? <Placeholder icon={twitterIcon('#03A9F4')} label={proFeed.label} instructions={__('This feed type comes with Easy Twitter Feeds Pro. The free plugin shows nothing for it on your site. Choose a free feed type instead:', 'easy-twitter-feeds')}>
-					<BtnGroup value={type} onChange={val => setAttributes({ type: val })} options={types} />
+					<TypeButtons onChange={val => setAttributes({ type: val })} />
 					<a className='easyTfProLink' href={pricingUrl()} target='_blank' rel='noopener noreferrer'>{__('Get Pro', 'easy-twitter-feeds')}</a>
 				</Placeholder> : type ? <>
 					{type == "timeline" && <div className="easyTfTimelineFrame">
@@ -57,7 +62,7 @@ const Edit = props => {
 					{type == "tweet" && <TweetButton attributes={attributes} />}
 				</> :
 					<Placeholder icon={twitterIcon('#03A9F4')} instructions={__("Choose a Feed type to get started.", "easy-twitter-feeds")} label={__("Choose a Feed Type", "easy-twitter-feeds")}>
-						<BtnGroup value={type} onChange={val => setAttributes({ type: val })} options={types} />
+						<TypeButtons onChange={val => setAttributes({ type: val })} />
 					</Placeholder>}
 			</div>
 		</div>
