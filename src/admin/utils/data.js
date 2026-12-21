@@ -286,6 +286,17 @@ export const welcomeInfo = (adminUrl) => ({
     },
     changelogs: [
         {
+            version: '1.3.0 – 19 Dec, 26',
+            type: 'update',
+            list: [
+                '<strong>New</strong> A Height setting for the timeline block',
+                '<strong>Fixed</strong> A username typed with "@" now works in the block and the shortcodes',
+                '<strong>Security</strong> Style options, colours and shortcode output are sanitized and escaped',
+                '<strong>Removed</strong> The opt-in screen, usage tracking and promotion banners',
+                '<strong>Changed</strong> No fonts are loaded from Google, and the free block no longer contains Pro-only options'
+            ]
+        },
+        {
             version: '1.2.12 – 13 April, 26',
             type: 'update',
             list: [

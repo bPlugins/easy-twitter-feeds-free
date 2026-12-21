@@ -7,17 +7,19 @@
  *   only inside this plugin's own editor UI.
  * - The full-width rule applies only to this plugin's block.
  * - The rule that widened the whole editor canvas and the bPlBlockIcon colour (this plugin's icon does not use it) are dropped.
- * - Rules for library parts this plugin never renders (sale info, help panel, date picker, ...) are dropped.
+ * - Rules for library parts this plugin never renders (sale info, help panel, date picker, small tabs, ...) are dropped,
+ *   and so are rules for hashed WordPress component classes (css-xxxx-Wrapper), which change with each WordPress version.
  *
  * Dashboard CSS (admin-dashboard.css): rules for dashboard parts this plugin never renders (video modal, demo gallery,
- * multi-plan pricing, loading spinners) are dropped.
+ * multi-plan pricing, loading spinners, and the video button and play overlay, which show only when
+ * src/admin/utils/data.js sets a video, and button variants other than the default primary) are dropped.
  *
  * In every file, @keyframes that no remaining rule uses are dropped.
  */
 const postcss = require('postcss');
 
 // This plugin's editor UI: block settings, the block itself and the bpl-tools popovers it opens.
-const OWN = ':where(.easyTfTabPanel, .wp-block-etf-twitter-feed, .bPlDropdownPopover, .bPlColorPopover)';
+const OWN = ':where(.easyTfTabPanel, .wp-block-etf-twitter-feed, .bPlDropdownPopover)';
 const UTILITY = /^\.((?:gap|mt|mb|ml|mr)\d+)$/;
 const FLEX = /^\.bPlPanelBody \.(flex\d+)$/;
 const DROP = new Set([
@@ -30,8 +32,8 @@ const FULL_ALIGN = /^(\.block-editor-block-list__block|\.wp-block)(\[data-align=
 
 // Classes that no bundle of this plugin renders: a selector that uses one of them is dead CSS.
 const DEAD = {
-	editor: /\.(bPlInspectorInfo|onSale|bPlNowEditing|CalendarDay\w*|DayPickerNavigation\w*|rateUs|bPlAutoTab|bPlToolbar|bplItemTitle|help|helpItem|helpTooltip|bPlCustomPopover\w*|mini)(?![\w-])/,
-	dashboard: /\.(bPlVideoModal\w*|closeModal|bPlDashboard(?:Buttons|Container|DemosGallery|PricingLoading|FeatureCompareLoading)|pricingLicense\w*|pricingMultiPlanFeatures|pricingFeatureCheck|pricingLoadingSpinner|fcSpinner)(?![\w-])/,
+	editor: /\.(bPlInspectorInfo|onSale|bPlNowEditing|CalendarDay\w*|DayPickerNavigation\w*|rateUs|bPlAutoTab|bPlToolbar|bplItemTitle|help|helpItem|helpTooltip|bPlCustomPopover\w*|bPlColorPopover|mini|small|components-datetime\w*|css-[0-9a-z]+-\w+)(?![\w-])/,
+	dashboard: /\.(bPlVideoModal\w*|closeModal|bPlDashboard(?:Buttons|Container|DemosGallery|PricingLoading|FeatureCompareLoading)|pricingLicense\w*|pricingMultiPlanFeatures|pricingFeatureCheck|pricingLoadingSpinner|fcSpinner|videoBtn|fromLeft|fromRight|playBtn|bannerCaption|variant-danger|variant-secondary|size-medium|size-small|outline|white)(?![\w-])/,
 };
 
 // Which CSS file gets which treatment, and the script whose class names decide which utilities stay.

@@ -22,7 +22,7 @@ export const generalStyleTabs = [
 ];
 
 export const proFeeds = [
-	{ label: __('Post Feed', 'easy-twitter-feeds'), desc: __('Embed any specific tweet/post', 'easy-twitter-feeds'), value: 'post' },
-	{ label: __('Video Feed', 'easy-twitter-feeds'), desc: __('Show video from any tweet', 'easy-twitter-feeds'), value: 'video' },
-	{ label: __('Hashtag Feed', 'easy-twitter-feeds'), desc: __('Quick tweet with a hashtag', 'easy-twitter-feeds'), value: 'tag' },
+	{ label: __('Post Feed', 'easy-twitter-feeds'), value: 'post' },
+	{ label: __('Video Feed', 'easy-twitter-feeds'), value: 'video' },
+	{ label: __('Hashtag Feed', 'easy-twitter-feeds'), value: 'tag' },
 ];

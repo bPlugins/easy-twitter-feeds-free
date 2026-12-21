@@ -80,7 +80,7 @@ const Settings = ({ attributes, setAttributes, updateObj, currentPostId, current
 						<SelectControl className='mt20' label={__('Theme', 'easy-twitter-feeds')} labelPosition='left' value={theme} onChange={val => updateObj('config', 'theme', val)} options={themes} />
 					</PanelBody>}
 
-					{['tweet'].includes(type) && <PanelBody className='bPlPanelBody addRemoveItems editItem' title={__('Tweet Button', 'easy-twitter-feeds')}>
+					{['tweet'].includes(type) && <PanelBody className='bPlPanelBody' title={__('Tweet Button', 'easy-twitter-feeds')}>
 						<Label className='mb5'>{__('Tweet Text:', 'easy-twitter-feeds')}</Label>
 						<TextControl value={tweetText} onChange={val => updateObj('button', 'tweetText', val)} />
 					</PanelBody>}
